@@ -4,6 +4,7 @@ import '../styles/ClubHockey.css';
 import FluidCanvas from '../components/FluidCanvasBW';
 import { Link } from 'react-router-dom';
 import transition from '../transitionGallery';
+import LiveDemo from '../components/LiveDemo';
 import landing from '../colby_website/homepage_demo.mp4'
 import schedule from '../colby_website/schedule_demo.mp4'
 import carousel from '../colby_website/carousel_demo.png'
@@ -56,7 +57,8 @@ function ClubHockey() {
       content: (
         <div className="slide-inner-content">
           <h1>Landing Page</h1> 
-          <p>This full-stack web application, engineered for Colby Club Hockey, pairs modern React architecture with adaptive styling to deliver a highly responsive, on-brand digital presence. The platform features an automated serverless data pipeline, integrating Netlify Forms for serverless submission tracking alongside a custom React state engine that persistently backs up user inputs to local storage against accidental browser refreshes. Furthermore, the architecture leverages serverless backend functions to decouple raw schedule data from the client, parsing external JSON files to feed the frontend interactive rosters and game timelines dynamically.</p>
+          <p> The landing page features an interactive custom 3D puck model designed to create a dynamic first impression. I used Blender to apply the Colby Mule logo onto the puck and gave it a metallic material for a sleek, realistic finish. The model was then integrated into the site with Three.js and set to rotate continuously, adding motion and visual interest to the homepage. The club name is overlaid on top of the scene to establish clear branding. Since the site is mainly used for team updates and live stream access, I also added a prominent homepage button that links directly to the club’s YouTube channel.
+          </p>
           <div className='slide-footer'>
             <p> <strong>SCROLL NEXT FOR DEMO VIDEO</strong></p>
           </div>
@@ -136,6 +138,18 @@ function ClubHockey() {
               <p>Recognizing that the vast majority of our user traffic originated from mobile devices, prioritizing a flawless responsive UX became a core focus of our design and development cycle. I engineered a highly adaptive interface that leverages fluid CSS layouts, media queries, and dynamic resizing to guarantee the structural view plane remains intact across varying screen sizes. To prevent complex spatial content—such as multi-column splits—from breaking, I implemented precision flexbox scaling, assigning dedicated percentage boundaries to preserve visual hierarchy. Furthermore, I overhauled the global navigation wrapper with responsive breakpoint listeners, cleanly compressing standard desktop navigational items into an interactive, animated hamburger menu on smaller screens to maximize layout real estate and retain intuitive usability.</p>
             </div>
           </div>
+        </div>
+      ),
+    },
+    {
+      id: 'slide-live',
+      content: (
+        <div className="slide-inner-content live-demo-slide">
+          <LiveDemo
+            url="https://colbyclubhockey.com/"
+            accent="#0a2a6b"
+            blurb="Watch the 3D puck, check the schedule and roster, and try it on your phone too."
+          />
         </div>
       ),
     },

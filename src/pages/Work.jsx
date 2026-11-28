@@ -5,8 +5,15 @@ import transition from '../transitionGallery';
 
 const PROJECTS = [
   {
-    title: "EAST COAST DRAGONS",
+    title: "MORROW",
     type: 'web', // 'web' = website (blue), 'design' = graphic design (plum-brown); see index.css
+    view: "/projects/morrow",
+    links: [{ label: "SITE", href: "https://plsfixthisshit.work" }],
+    description: "Winner of the MLH Build Your Hackathon A-Team with SpaceXSI prize at WHACK 2026. MORROW rebuilds any US city in 3D from open map data, finds accessibility barriers like stairs with no ramp and missing sidewalks, previews a fix in place, measures what it changes with a routing engine, and drafts a town-hall proposal with Gemini from facts the server checks first. I built the 3D showcase, turning OpenStreetMap and Overture Maps data into a fast, walkable city in React Three Fiber, and designed the logo and branding, working with Cursor and Grok Bot throughout the build.",
+  },
+  {
+    title: "EAST COAST DRAGONS",
+    type: 'web',
     view: "/projects/dragons",
     links: [
       { label: "SITE", href: "https://eastcoastdragons.com/" },

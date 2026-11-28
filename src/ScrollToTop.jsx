@@ -10,7 +10,7 @@ function ScrollToTop() {
 
   useEffect(() => {
     // 1. Define the pages where you DO NOT want to jump to the top
-    const ignoredPaths = ['/contact', '/projects/ephemeral', '/projects/colby', '/projects/club-hockey', '/projects/dragons'];
+    const ignoredPaths = ['/contact', '/projects/ephemeral', '/projects/colby', '/projects/club-hockey', '/projects/dragons', '/projects/morrow'];
 
     // 2. Only scroll to the top if the current page is NOT in that list
     if (!ignoredPaths.includes(pathname)) {

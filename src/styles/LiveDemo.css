@@ -1,0 +1,76 @@
+/* "Try it live" slide (src/components/LiveDemo.jsx), used on every website case study */
+
+/* The slide content fills the whole card instead of the usual text column */
+.Slides .slide-inner-content.live-demo-slide {
+  margin: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.live-demo-launch {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  padding: 0 10%;
+}
+
+.live-demo-button {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.8rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--live-accent);
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.live-demo-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.live-demo-launch .live-demo-note {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+.live-demo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.live-demo-loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+
+/* Hidden until the site has loaded, so visitors never see a blank box */
+.live-demo-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.live-demo-frame.is-loaded {
+  opacity: 1;
+}

@@ -1,0 +1,94 @@
+/* MORROW case study (src/pages/Morrow.jsx). Layout and deck styles come from ClubHockey.css
+   via SlideDeck; this file only adds MORROW-specific pieces. MORROW's brand blue: #1688ff */
+
+.morrow-body .slide-inner-content {
+  margin-top: 12%;
+}
+
+/* Award badge on the first slide */
+.morrow-body .morrow-award {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.morrow-body .morrow-award:hover {
+  border-color: #1688ff;
+  background-color: rgba(22, 136, 255, 0.15);
+}
+
+/* Full-slide screenshots */
+.morrow-body .slide-media {
+  margin: 0;
+}
+
+.morrow-body .slide-media img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  transform: translate(-50%, -50%);
+  border-radius: 12px;
+}
+
+/* Brand slide: logo beside the text */
+.morrow-body .morrow-brand {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1rem;
+}
+
+.morrow-body .morrow-brand img {
+  width: 28%;
+  max-width: 260px;
+  flex-shrink: 0;
+}
+
+/* The Result slide: text beside the full proposal page */
+.morrow-body .morrow-result {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  margin-top: 4%;
+  height: 85%;
+}
+
+.morrow-body .morrow-result-text {
+  flex: 1;
+}
+
+.morrow-body .morrow-result-page {
+  height: 100%;
+  max-width: 45%;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.morrow-body .morrow-result-link {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 2px;
+}
+
+.morrow-body .morrow-result-link:hover {
+  border-bottom-color: #1688ff;
+}
+
+@media (max-width: 900px) {
+  .morrow-body .morrow-brand,
+  .morrow-body .morrow-result { flex-direction: column; }
+  .morrow-body .morrow-brand img { width: 50%; }
+  .morrow-body .morrow-result-page { max-width: 100%; height: 50%; }
+}
