@@ -1,0 +1,99 @@
+/* Page transition vignette (src/components/PageCurtain.jsx) */
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 3000; /* above the navbar */
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Four panels (left/right 80vw wide, top/bottom 80vh tall), each solid up to the center
+   line and then feathering out over 30 (the soft blur edge). Left and right overlap so
+   the middle is fully covered when they meet; top and bottom close in at the same time
+   so the blur comes from every side, like a vignette. */
+.curtain-panel {
+  /* Eased feather: solid to the center line, then fades out on a curve (no hard line
+     where it starts). Must stay solid up to 62.5% so the middle is fully covered. */
+  --feather: #000 62.5%, rgba(0, 0, 0, 0.92) 69%, rgba(0, 0, 0, 0.7) 77%,
+             rgba(0, 0, 0, 0.4) 86%, rgba(0, 0, 0, 0.14) 94%, transparent 100%;
+  position: absolute;
+  overflow: hidden;
+  background: #0133ff;
+  will-change: transform;
+}
+
+.curtain-left,
+.curtain-right {
+  top: 0;
+  width: 80vw;
+  height: 100%;
+}
+
+.curtain-top,
+.curtain-bottom {
+  left: 0;
+  width: 100%;
+  height: 80vh;
+}
+
+/* 62.5% of 80 = 50: solid to the middle, then a 30-wide feather */
+.curtain-left {
+  left: 0;
+  -webkit-mask-image: linear-gradient(to right, var(--feather));
+  mask-image: linear-gradient(to right, var(--feather));
+}
+
+.curtain-right {
+  right: 0;
+  -webkit-mask-image: linear-gradient(to left, var(--feather));
+  mask-image: linear-gradient(to left, var(--feather));
+}
+
+/* Top and bottom: a still gradient (painted once) in the same colors, no blobs needed */
+.curtain-top {
+  top: 0;
+  background: linear-gradient(180deg, #66d1fe 0%, #0133ff 70%);
+  -webkit-mask-image: linear-gradient(to bottom, var(--feather));
+  mask-image: linear-gradient(to bottom, var(--feather));
+}
+
+.curtain-bottom {
+  bottom: 0;
+  background: linear-gradient(0deg, #6e3466 0%, #0133ff 70%);
+  -webkit-mask-image: linear-gradient(to top, var(--feather));
+  mask-image: linear-gradient(to top, var(--feather));
+}
+
+/* Blurred color blobs. The blur is drawn once; the drift only moves them (transform),
+   which the GPU does without repainting, so it stays smooth. */
+.page-curtain-blob {
+  position: absolute;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.85;
+  will-change: transform;
+}
+
+.curtain-left .blob-sky   { background: #66d1fe; top: -10%; left: -10%; animation: blob-drift-a 7s ease-in-out infinite alternate; }
+.curtain-left .blob-plum  { background: #6e3466; bottom: -25%; left: 20%; animation: blob-drift-c 8s ease-in-out infinite alternate; }
+.curtain-right .blob-mint { background: #b8fff7; top: -20%; right: -10%; opacity: 0.7; animation: blob-drift-b 9s ease-in-out infinite alternate; }
+.curtain-right .blob-sky  { background: #66d1fe; bottom: -20%; right: 15%; animation: blob-drift-a 8s ease-in-out infinite alternate-reverse; }
+
+@keyframes blob-drift-a { to { transform: translate3d(12vw, 10vh, 0) scale(1.15); } }
+@keyframes blob-drift-b { to { transform: translate3d(-12vw, 20vh, 0) scale(0.9); } }
+@keyframes blob-drift-c { to { transform: translate3d(10vw, -15vh, 0) scale(1.1); } }
+
+.page-curtain-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 72px;
+  margin: -36px 0 0 -36px;
+}
+
+/* Respect the system "reduce motion" setting: pages just fade instead */
+@media (prefers-reduced-motion: reduce) {
+  .page-curtain { display: none !important; }
+}

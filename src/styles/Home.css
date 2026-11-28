@@ -476,6 +476,39 @@
   color: var(--body);
 }
 
+/* Every step card spans the full width, whatever its content */
+.Home .case-study-step-content {
+  flex: 1;
+}
+
+/* Requirements list and stack line in the case study */
+.Home .case-study-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  /* same type as the case study paragraphs (global p is weight 500) */
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+.Home .case-study-list li {
+  margin-bottom: 0.5rem;
+}
+
+.Home .case-study-list li:last-child {
+  margin-bottom: 0;
+}
+
+.Home .case-study-step-content .case-study-stack {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
 .Home .case-study-step-content .case-study-step-number {
   color: var(--accent);
 }

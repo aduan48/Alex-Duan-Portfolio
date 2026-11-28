@@ -160,38 +160,20 @@ const handleMouseEnter = (video) => {
           <div className='case-study'>
 
 
-          <h2>REGISTRATION SOLUTION WITH ON-BRAND WEBSITE</h2>
-
-          <div className="case-study-step">
-            <div className="case-study-step-content">
-              <div className="case-study-step-header">
-                <h3>Overview</h3>
-                <h3 className="case-study-step-number">01</h3>
-              </div>
-              <p>
-                East Coast Dragons needed a registration system that could actually collect
-                payment, not just intent to pay. I designed and built a full-stack registration
-                platform with a React front end matching the team's brand identity, a Google
-                Sheets backend for data storage and automated confirmation emails, and the
-                PayPal SDK integrated directly into the form — combining sign-up, payment, and
-                confirmation into a single flow.
-              </p>
-            </div>
-          </div>
+          <h2>CASE STUDY: A REGISTRATION PLATFORM THAT COLLECTS PAYMENT</h2>
 
           <div className="case-study-step">
             <div className="case-study-step-content">
               <div className="case-study-step-header">
                 <h3>The Problem</h3>
-                <h3 className="case-study-step-number">02</h3>
+                <h3 className="case-study-step-number">01</h3>
               </div>
               <p>
-                Registration previously ran through Google Forms, which had no way to collect
-                payment at the point of sign-up. Players would register, but without a payment
-                step built into the process, getting them to actually pay afterward was slow and
-                inconsistent, creating a persistent bottleneck in revenue collection. At the same
-                time, the team's website sat mostly unused, doing nothing to support registration
-                or reinforce the brand.
+                East Coast Dragons ran registration through Google Forms, which can record a
+                sign-up but can't take a payment. Registering and paying were two separate steps,
+                so payments had to be chased down afterward, which made revenue slow and
+                unpredictable. Meanwhile the team's website sat mostly unused, disconnected from
+                registration entirely.
               </p>
             </div>
           </div>
@@ -199,17 +181,47 @@ const handleMouseEnter = (video) => {
           <div className="case-study-step">
             <div className="case-study-step-content">
               <div className="case-study-step-header">
-                <h3>The Solution</h3>
+                <h3>Requirements</h3>
+                <h3 className="case-study-step-number">02</h3>
+              </div>
+              <ul className="case-study-list">
+                <li>Collect payment in the same step as sign-up, so a registration and its payment can't drift apart.</li>
+                <li>Store every player's data somewhere the organizers can read and manage.</li>
+                <li>Confirm each registration automatically, with no manual follow-up.</li>
+                <li>Live inside the team website and match its brand, so the site becomes the place to register.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="case-study-step">
+            <div className="case-study-step-content">
+              <div className="case-study-step-header">
+                <h3>Architecture</h3>
                 <h3 className="case-study-step-number">03</h3>
               </div>
               <p>
-                I replaced the Google Form with a custom React registration form embedded
-                directly in the website. On submission, player data is written to a Google
-                Sheets backend and a confirmation email is sent automatically, while the PayPal
-                SDK handles payment in the same step — closing the gap between registering and
-                paying. The result: a single, on-brand flow that resolved the payment bottleneck,
-                put the website to actual use, and gave the business a more legitimate,
-                professional presence.
+                I built a custom registration form in React and embedded it directly in the
+                website. The PayPal SDK is integrated into the form itself, so payment happens
+                inside the same flow as sign-up instead of on a separate page. On submission,
+                player data is written to a Google Sheets backend, which also sends an automated
+                confirmation email. Using Sheets as the data store means organizers manage
+                registrations in a spreadsheet they can read and edit directly.
+              </p>
+              <p className="case-study-stack">Stack: React · PayPal SDK · Google Sheets</p>
+            </div>
+          </div>
+
+          <div className="case-study-step">
+            <div className="case-study-step-content">
+              <div className="case-study-step-header">
+                <h3>Result</h3>
+                <h3 className="case-study-step-number">04</h3>
+              </div>
+              <p>
+                Sign-up, payment, and confirmation became one flow, which removed the payment
+                bottleneck: registering and paying now happen together. The website went from
+                an unused page to the center of registration, and the platform supported the
+                community's growth to 200+ athletes.
               </p>
             </div>
           </div>

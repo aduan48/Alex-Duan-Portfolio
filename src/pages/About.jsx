@@ -16,17 +16,17 @@ function About() {
                 <h1>ABOUT ME</h1> 
                <div className='info'>
                   <p>
-                    I’m Alex Duan, a Math and Computer Science student at Colby College specializing in custom web development and visual design. I bridge the gap between technical infrastructure and high-impact design so businesses can present a professional face to their clients.
-                  </p> 
+                    I’m Alex Duan, a Math and Computer Science student at Colby College and a software developer who designs. I care as much about how a product looks and feels as about how it’s built, and I like owning both halves: the interface people touch and the systems behind it.
+                  </p>
                   <p>
-                    My work in branding and web development began with co-founding the <strong>East Coast Dragons</strong>, a hockey tournament business. I built our web applications and streamlined registration pipelines from scratch while crafting the visual marketing that scaled our community to over 200+ athletes. I learned firsthand what team directors actually need: tools that save administrative time and a web presence that inspires trust.
-                  </p>  
+                    That started with co-founding the <strong>East Coast Dragons</strong>, a hockey tournament business. Our sign-ups ran through a Google Form that couldn’t collect payment, so I built a registration platform from scratch: a React front end, a Google Sheets backend with automated confirmation emails, and PayPal payments built into the same flow. I also designed the brand and marketing that grew the community to 200+ athletes. Doing both taught me what users actually need: software that saves them time, inside an interface they trust.
+                  </p>
                   <p>
-                    Since then, I’ve partnered with programs like <strong>Colby Men’s Soccer</strong> and <strong>Colby Club Hockey</strong> to elevate their digital identities. From custom interactive interfaces to crisp mobile layouts, I treat brand design and web engineering as two sides of the same coin.
-                  </p>  
+                    Since then I’ve built the website for <strong>Colby Club Hockey</strong>, with serverless forms, rosters and schedules generated from JSON data, and interactive 3D elements, and designed game-day graphics and a visual identity for <strong>Colby Men’s Soccer</strong> and freelance clients.
+                  </p>
                   <p>
-                    Whatever your business is, I build fast, tailored websites that simplify operations and make your organization stand out.
-                  </p>      
+                    Design makes me a better engineer. I start from the person using what I build, I sweat the details of layout and interaction, and I can take a feature from first sketch to shipped code. I’m looking for software engineering roles where I can build products end to end.
+                  </p>
                 </div>   
             </div>
           <div className='contact-content'>

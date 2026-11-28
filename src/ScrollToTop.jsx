@@ -1,6 +1,10 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
+// Wait until the page-transition curtain has covered the old page (COVER_SECONDS in
+// components/PageCurtain.jsx) so the jump to the top isn't visible
+const COVER_MS = 700;
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -10,7 +14,8 @@ function ScrollToTop() {
 
     // 2. Only scroll to the top if the current page is NOT in that list
     if (!ignoredPaths.includes(pathname)) {
-      window.scrollTo(0, 0);
+      const timer = setTimeout(() => window.scrollTo(0, 0), COVER_MS);
+      return () => clearTimeout(timer);
     }
   }, [pathname]);
 
