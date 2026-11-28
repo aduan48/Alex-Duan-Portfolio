@@ -22,39 +22,63 @@
 .hero {
   position: relative;
   width: 100%;
-  min-height: 100vh;
+  min-height: 90vh; /* a bit shorter than the screen so the section below peeks in */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;       /* content sits in the bottom-left corner */
+  justify-content: flex-start;
   z-index: 1;
   overflow: hidden;
 }
 
+/* Swiss-style hero: a 12-column grid whose edges line up with the navbar's text
+   ("PORTFOLIO" starts 60px in, "{HIDE}" ends 40px in). A hairline rule spans the
+   grid; under it three columns: name + tagline flush left, the logo centered in the
+   space between, and the links flush right. All three are the same height.
+   All vertical gaps are multiples of one unit (--hero-unit) so the block reads as one piece. */
 .hero-content {
+  --hero-unit: clamp(1rem, 2.4vh, 1.5rem);
   position: relative;
   z-index: 2; /* Keeps hero text above canvas and fade gradient */
-  text-align: center;
-  margin: 0 auto;
-  padding: 2rem;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0 40px calc(var(--hero-unit) * 3) 60px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  text-align: left;
+  color: #ffffff;
 }
 
-.hero-tagline {
-  font-size: 0.85rem;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--code-bg);
-  display: block;
-  margin-bottom: 1rem;
-  font-weight: 600;
+.hero-content::before {
+  content: '';
+  grid-column: 1 / -1;
+  grid-row: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.45);
+  margin-bottom: calc(var(--hero-unit) * 2);
 }
 
 .hero-content h1 {
-  font-size: 10em;
-  line-height: 1.1;
-  margin:  0 -0.5rem 0;
+  grid-column: 1;
+  grid-row: 2;
+  font-size: clamp(3.25rem, 8vw, 7.5rem);
+  line-height: 0.8; /* box hugs the capitals, so the spacing units are measured from the letters */
+  margin: 0;
   color: #ffffff;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
+}
+
+.hero-tagline {
+  grid-column: 1;
+  grid-row: 3;
+  margin: var(--hero-unit) 0 0;
+  font-size: 0.8rem;
+  line-height: 1;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .hero-subtext {
@@ -65,53 +89,72 @@
   max-width: 880px;
 }
 
-.hero-actions {
-  display: flex;
-  gap: 1.25rem;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
+/* Logo: centered between the name and the links, exactly as tall as both blocks.
+   height 0 + min-height 100% fills the rows without making them taller. */
+.hero-logo {
+  grid-column: 2;
+  grid-row: 2 / span 2;
+  justify-self: center;
+  height: 0;
+  min-height: 100%;
+  width: auto;
+  /* The PNG has empty space around the triangle (it spans 3.7%-89% of the image height).
+     Scaling 1.172x from 25% down makes the triangle itself fill the block top to bottom. */
+  transform: scale(1.172);
+  transform-origin: 50% 25%;
 }
 
-.scroll-cue {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
+/* Links: exactly as tall as the name + tagline (top link level with the top of the name,
+   last link level with the tagline), right-aligned and ordered longest to shortest
+   so the stack steps in like an upper-triangular block. */
+.hero-actions {
+  grid-column: 3;
+  grid-row: 2 / span 2;
+  align-self: stretch;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
-  text-decoration: none;
-  color: rgba(255, 255, 255, 0.65);
-  transition: color 0.25s ease, transform 0.25s ease;
-  animation: scroll-cue-bounce 2s ease-in-out infinite;
+  align-items: flex-end;
+  justify-content: space-between;
 }
 
-.scroll-cue:hover {
+/* Text links instead of buttons: underlined by a hairline, the arrow nudges on hover */
+.hero-link {
+  display: inline-flex;
+  gap: 0.5rem;
   color: #ffffff;
-  transform: translateX(-50%) translateY(3px);
-}
-
-.scroll-cue-text {
-  font-size: 0.7rem;
-  letter-spacing: 3px;
+  text-decoration: none;
+  font-size: 0.95rem;
   font-weight: 600;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition: border-color 0.25s ease;
 }
 
-.scroll-cue-line {
-  width: 1px;
-  height: 32px;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.8), transparent);
+.hero-link span {
+  transition: transform 0.25s ease;
 }
 
-@keyframes scroll-cue-bounce {
-  0%, 100% {
-    transform: translateX(-50%) translateY(0);
-  }
-  50% {
-    transform: translateX(-50%) translateY(8px);
+.hero-link:hover {
+  border-bottom-color: #ffffff;
+}
+
+.hero-link:hover span {
+  transform: translateX(4px);
+}
+
+/* Narrow screens: one column, name on top, tagline and links underneath */
+@media (max-width: 900px) {
+  .hero-content { padding: 0 1.5rem 2rem; }
+  .hero-content { grid-template-columns: 1fr; }
+  .hero-content h1,
+  .hero-tagline,
+  .hero-actions { grid-column: 1 / -1; }
+  .hero-logo { display: none; } /* no room beside the name on small screens */
+  .hero-actions {
+    grid-row: 4;
+    margin-top: calc(var(--hero-unit) * 2);
+    align-items: flex-start;
+    gap: 0.6rem;
   }
 }
 
@@ -166,7 +209,7 @@
   position: relative;
   z-index: 2;
   color: #0a0a0a;
-  /* Transparent so the fixed gradient shows through the design peek; the other sections paint white (see LIGHT SECTIONS) */
+  /* Transparent so the fixed gradient shows through the design peek; the other sections paint their own background (see CONTENT SECTIONS) */
 }
 
 
@@ -358,7 +401,7 @@
 
 
 .contact-section {
-  padding-bottom: 10em;
+  padding: 8rem 0 10em; /* breathing room after the design peek */
 }
 
 
@@ -398,50 +441,58 @@
 }
 
 /* ==========================================================================
-   LIGHT SECTIONS
-   Only the hero and the design peek show the gradient; everything else on the
-   home page sits on white with dark text, hairline borders and no glass.
+   CONTENT SECTIONS
+   Only the hero and the design peek show the moving gradient. The rest of the
+   home page uses a calm palette pulled from that gradient so it feels like the same
+   brand: tinted and white sections alternate, ending on a deep navy footer; cards are
+   flat with hairline borders. Color carries meaning: blue = websites, plum-brown = graphic design.
    Scoped to .Home because Contact and Footer are shared with other pages.
    ========================================================================== */
 
-.Home .featured-section,
-.Home .carousel,
-.Home .contact-section,
+/* Palette (--ink, --accent, --web, --design, ...) is defined in index.css, shared with About and Projects */
+
+/* Section backgrounds: tint -> (peek) white -> soft blue -> navy footer */
+.Home .featured-section { background: var(--tint); }
+.Home .contact-section { background: linear-gradient(180deg, var(--tint) 0%, #e6f4ff 100%); }
 .Home .footer {
-  background: #ffffff;
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.Home .carousel {
-  margin: 0;
-  padding: 75px 0;
-}
-
+/* Type */
 .Home .featured-section h2,
 .Home .case-study-step-content h3,
 .Home .project-card h3,
 .Home .contact-us h2 {
-  color: #0a0a0a;
+  color: var(--ink);
 }
 
 .Home .case-study-step-content p,
 .Home .project-card p,
 .Home .contact-us p {
-  color: #52525b;
+  color: var(--body);
+}
+
+.Home .case-study-step-content .case-study-step-number {
+  color: var(--accent);
 }
 
 /* Cards: flat white panels with a hairline border instead of frosted glass */
 .Home .case-study-step-content,
 .Home .project-card,
 .Home .contact-us {
-  background: #fafafa;
-  border: 1px solid #ececec;
-  box-shadow: none;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(10, 26, 74, 0.04);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 .Home .case-study-step-header {
-  border-bottom-color: #e4e4e7;
+  border-bottom-color: var(--line);
 }
 
 /* Shared rhythm: one heading size, one corner radius, one content width */
@@ -455,55 +506,51 @@
   border-radius: 20px;
 }
 
+/* Project cards: top bar + tag in the project's type color (--card-accent, set per card in Home.jsx) */
+
+.Home .project-card {
+  border-top: 3px solid var(--card-accent);
+}
+
 .Home .project-card:hover {
   background: #ffffff;
-  border-color: #d4d4d8;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+  border-color: var(--line);
+  border-top-color: var(--card-accent);
+  box-shadow: 0 18px 40px rgba(10, 26, 74, 0.08);
 }
 
 .Home .project-tag {
-  color: #71717a;
+  color: var(--card-accent);
 }
 
 .Home .project-tech span {
-  background: #ffffff;
-  border-color: #e4e4e7;
-  color: #3f3f46;
+  background: var(--tint);
+  border-color: var(--line);
+  color: var(--body);
 }
 
-/* Buttons on white: solid black (the hero keeps its white buttons) */
+/* Buttons on light sections: navy, turning electric blue on hover (the hero keeps its white buttons) */
 .Home .non-hero .btn-primary,
 .Home button[type="submit"] {
-  background-color: #0a0a0a;
+  background-color: var(--ink);
   color: #ffffff;
-  border-color: #0a0a0a;
+  border-color: var(--ink);
 }
 
 .Home .non-hero .btn-primary:hover,
 .Home button[type="submit"]:hover {
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  background-color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 8px 20px rgba(1, 51, 255, 0.25);
 }
 
 .Home .contact-us input,
 .Home .contact-us textarea {
-  background-color: #ffffff;
-  border: 1px solid #e4e4e7;
+  background-color: var(--tint);
+  border: 1px solid var(--line);
 }
 
-.Home .footer {
-  color: #71717a;
-  border-top: 1px solid #ececec;
-  border-bottom: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-/* Navbar over white sections (body class set by Home.jsx once the hero scrolls away) */
-body.nav-on-light .navbar {
-  background: rgba(255, 255, 255, 0.7);
-}
-
-body.nav-on-light .navbar a,
-body.nav-on-light .navbar .toggle-btn {
-  color: #0a0a0a;
+.Home .contact-us input:focus,
+.Home .contact-us textarea:focus {
+  outline-color: var(--accent);
 }

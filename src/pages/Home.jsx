@@ -8,11 +8,14 @@ import dragonsHomepageDemo from '../dragons_website/homepage_demo.mp4';
 import clubHockeyHomepageDemo from '../colby_website/homepage_demo.mp4'
 import soccerPreview from '../colby_portfolio/soccer_preview.mp4'
 import '../styles/Home.css';
+// 2100px source; the build makes a 400px copy for the hero (vite-imagetools)
+import heroLogo from '../assets/portfolio-logo-w.png?w=400';
 import DesignPeek from '../components/DesignPeek'
 
 const projects = [
   {
     slug: '/projects/dragons',
+    type: 'web', // 'web' = website (blue), 'design' = graphic design (plum-brown); see index.css
     tag: 'Integrated Platform',
     title: 'East Coast Dragons',
     desc: 'Full-stack web app and brand identity built for a hockey tournament business. Streamlined registration pipelines to scale community to 200+ athletes.',
@@ -21,6 +24,7 @@ const projects = [
   },
   {
     slug: '/projects/colby',
+    type: 'design',
     tag: 'Digital Brand',
     title: "Colby Men's Soccer",
     desc: 'Architected a high-energy digital brand presence and interactive frontend to engage fans, recruit athletes, and keep parents updated.',
@@ -29,6 +33,7 @@ const projects = [
   },
   {
     slug: '/projects/club-hockey',
+    type: 'web',
     tag: 'Club Operations',
     title: 'Colby Club Hockey',
     desc: "Modernized the program's web presence with clean layout architecture, simplifying schedule tracking and roster management.",
@@ -133,21 +138,20 @@ const handleMouseEnter = (video) => {
       <div className='hero' ref={heroRef}>
         <div className='hero-content'>
           <h1>ALEX DUAN</h1>
-          <span className='hero-tagline'>GRAPHIC DESIGN & WEBSITE DESIGN/DEVELOPMENT</span>
+          <p className='hero-tagline'>Graphic Design · Website Design & Development</p>
+          <img className='hero-logo' src={heroLogo} alt='' aria-hidden='true' />
           <div className='hero-actions'>
-            <a href='#featured-work' className='btn-primary' onClick={scrollToFeatured}>
-              View Featured Projects
+            <a href='#featured-work' className='hero-link' onClick={scrollToFeatured}>
+              View Featured Projects <span aria-hidden='true'>→</span>
             </a>
-            <a href='#contact' onClick={scrollToContact} className='btn-secondary'>
-              Contact Me
+            <a href='#contact' className='hero-link' onClick={scrollToContact}>
+              Contact Me <span aria-hidden='true'>→</span>
             </a>
+            <Link to='/about' className='hero-link'>
+              About Me <span aria-hidden='true'>→</span>
+            </Link>
           </div>
         </div>
-
-        <a href='#featured-work' className='scroll-cue' onClick={scrollToFeatured} aria-label='Scroll down'>
-          <span className='scroll-cue-text'>SCROLL TO SEE MORE</span>
-          <span className='scroll-cue-line'></span>
-        </a>
       </div>
 
       {/* FEATURED WORK SHOWCASE */}
@@ -236,7 +240,7 @@ const handleMouseEnter = (video) => {
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
               >
-                <div className='project-card'>
+                <div className='project-card' style={{ '--card-accent': `var(--${p.type})` }}>
                   <div className='project-tag'>{p.tag}</div>
                   <h3>{p.title}</h3>
                   <p>{p.desc}</p>

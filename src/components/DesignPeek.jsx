@@ -31,7 +31,7 @@ function DesignPeek() {
 
   return (
     <section className="design-peek">
-      <h2>GRAPHIC DESIGN PEEK</h2>
+      <h2>GRAPHIC DESIGN</h2>
       <p className="design-peek-hint">Drag to explore</p>
 
       <div className="design-peek-frame" ref={frameRef}>

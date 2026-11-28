@@ -6,6 +6,7 @@ import transition from '../transitionGallery';
 const PROJECTS = [
   {
     title: "EAST COAST DRAGONS",
+    type: 'web', // 'web' = website (blue), 'design' = graphic design (plum-brown); see index.css
     view: "/projects/dragons",
     links: [
       { label: "SITE", href: "https://eastcoastdragons.com/" },
@@ -15,6 +16,7 @@ const PROJECTS = [
   },
   {
     title: "COLBY CLUB HOCKEY",
+    type: 'web',
     view: "/projects/club-hockey",
     links: [
       { label: "SITE", href: "https://colbyclubhockey.com/" },
@@ -24,18 +26,21 @@ const PROJECTS = [
   },
   {
     title: "COLBY SOCCER",
+    type: 'design',
     view: "/projects/colby",
     links: [{ label: "INSTAGRAM", href: "https://www.instagram.com/colbymsoccer/" }],
     description: "A dynamic visual exploration of collegiate athletic identity and momentum that shifts sports promotion into narrative-driven design. Utilizing sharp diagonal layouts, vertical typography, and split-frame compositions, the collection captures the high-stakes kinetic energy of the game without relying on repetitive templates. The work leverages a fierce, cinematic palette of institutional Colby Blue, crisp whites, and atmospheric textures to anchor the audience directly into the team's athletic universe",
   },
   {
     title: "EPHEMERAL",
+    type: 'design',
     view: "/projects/ephemeral",
     links: [{ label: "INSTAGRAM", href: "https://www.instagram.com/ephemeral.nova/" }],
     description: "A visual exploration of distortion, memory, and digital impermanence that moves beyond minimalism into sensory-driven design. Centered around intimate, striking portraiture, the collection establishes an immediate psychological connection with the viewer. This moody, cinematic tension is brought to life through a high-contrast, late-night palette of deep blacks, glowing neons, and burning ambers that pulse with kinetic energy.",
   },
   {
     title: "FREELANCE WORK",
+    type: 'design',
     view: "/projects/freelance",
     links: [{ label: "INSTAGRAM", href: "https://www.instagram.com/dewprods/" }],
     description: "A collection of freelance sports design work, including gameday graphics for Colby Club Hockey and Needham High School along with athlete commitment announcements. Each piece is built to grab attention in the feed, pairing bold typography and dynamic compositions with each team's visual identity to celebrate big moments and keep fans engaged throughout the season.",
@@ -117,6 +122,7 @@ function Work() {
         <div className="minimap-labels">
             {PROJECTS.map((project, idx) => (
               <div key={project.title} className={`minimap-node ${activeProject === idx ? 'active' : ''}`}
+                  style={{ '--project-accent': `var(--${project.type})` }}
                   onClick={() => scrollToBlock(idx)}>
                 <span className="node-number">{String(idx + 1).padStart(2, '0')}</span>
                 <span className="node-title">{project.title}</span>
@@ -128,14 +134,22 @@ function Work() {
 
       <h1>PROJECTS</h1>
 
+      {/* Color key: what the project colors mean */}
+      <div className="work-legend">
+        <span style={{ '--project-accent': 'var(--web)' }}>Websites</span>
+        <span style={{ '--project-accent': 'var(--design)' }}>Graphic Design</span>
+      </div>
+
       {PROJECTS.map((project, idx) => (
         <div
           key={project.title}
           className="project-block"
+          style={{ '--project-accent': `var(--${project.type})` }}
           ref={(el) => (projectRefs.current[idx] = el)}
         >
           <div className="project-header">
             <div className="project-title">
+              <span className="project-index">{String(idx + 1).padStart(2, '0')}</span>
               <h2>{project.title}</h2>
             </div>
             <ProjectLinks project={project} className="work-links" />

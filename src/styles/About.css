@@ -1,55 +1,69 @@
-.About {
+/* About page: light, Swiss-style layout matching the home page.
+   Colors come from the shared palette in index.css. Cards use navy edges, keeping
+   blue/plum-brown for their meaning (website / graphic design). */
 
-  padding-top: 100px;
+.About {
+  padding: calc(65px + 5rem) 0 8rem; /* clears the fixed navbar */
   position: relative;
-  width: 100vw;
-  overflow: hidden;
-  /* Flexbox settings for perfect centering */
+  width: 100%;
   display: flex;
-  justify-content: center; /* Horizontally centers content */
-  align-items: center;     /* Vertically centers content */
-  
-  margin-bottom: 200px;
+  justify-content: center;
+  color: var(--ink);
 }
 
 .about-content {
   width: 100%;
-  max-width: 1500px;        /* Prevents lines from stretching too wide to read comfortably */
-  padding-left: 15%;        /* Gives safe breathing room on smaller screens/mobile */
+  max-width: 1500px;
+  padding-left: 15%;
   padding-right: 15%;
   box-sizing: border-box;
-  z-index: 1;            /* Ensures content sits firmly in front of the canvas wrapper */
+  z-index: 1;
 }
 
 .contact-content {
-  margin-top: 30px;            /* Ensures content sits firmly in front of the canvas wrapper */
+  margin-top: 5rem;
 }
 
+/* Big flush-left heading sitting on a hairline rule, like the home hero */
 .About h1 {
-  color: white;
-  margin-top: 0;           /* Prevents browser-default margins from altering the layout calculation */
-  margin-bottom: 20px;
-  text-align: center;    
-  line-height: 1;
-  letter-spacing: 2px;  /* Keeps the header clean, or change to center if desired */
+  color: var(--ink);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-align: left;
+  margin: 0 0 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-content h1 {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .About p {
-  font-size: 16px;
-  line-height: 1.6;        /* Slightly relaxed line-height for much better legibility */
-  color: var(--code-bg);
-  margin-bottom: 1.5vh;
-  text-align: justify;     /* Clean, justified structure to mirror your projects page */
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0 0 1.25rem;
+  text-align: left; /* flush left, ragged right reads cleaner than justified */
 }
 
+.About p:last-child {
+  margin-bottom: 0;
+}
+
+.About strong {
+  color: var(--ink);
+}
+
+/* Cards: white panels with a hairline border and a colored top edge */
 .info {
-  padding: 20px 24px;      /* Balanced padding all around */
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.06);
+  padding: 2.5rem;
   border-radius: 20px;
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(120%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  box-shadow: 0 1px 2px rgba(10, 26, 74, 0.04);
 }
 
 .gradient-canvas {
@@ -63,41 +77,48 @@
 
 /* --- CONTACT SECTION STYLING --- */
 
-
-/* Turns the info wrapper into an elegant, row-oriented flex box */
 .contact-grid {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  flex-wrap: wrap; /* Gracefully wraps components on mobile viewport scales */
-  gap: 30px;
-  padding: 35px 24px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
 }
 
 .contact-item {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 0.5rem;
 }
 
-/* Minimal architectural label text */
 .contact-label {
-  font-size: 16px;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.15em;
-  color: white;
+  color: var(--muted);
   text-transform: uppercase;
 }
 
+/* Links underlined by a hairline that turns electric blue on hover, like the hero links */
 .contact-link {
-  color: white;
+  color: var(--ink);
   text-decoration: none;
-  font-size: 16px;
+  font-size: 1.15rem;
   font-weight: 600;
-  letter-spacing: 0.5px;
-  position: relative;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
+.contact-link:hover {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
 
+/* Footer on this page: the same navy band that ends the home page */
+body.plain-page .footer {
+  background: #0a1a4a;
+  color: rgba(255, 255, 255, 0.6);
+  border: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}

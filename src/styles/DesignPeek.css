@@ -8,7 +8,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: calc(65px + 3rem) 0 3rem; /* top clears the fixed navbar; the window spans the full width */
+  padding: 3rem 0 3rem; /* top clears the fixed navbar; the window spans the full width */
   overflow: hidden; /* clips the frame's white surround to this section */
   text-align: center;
 }
@@ -21,7 +21,7 @@
 }
 
 .design-peek h2 {
-  color: #0a0a0a;
+  color: var(--ink, #0a1a4a);
   font-size: 2rem;
   letter-spacing: 1px;
   margin: 0 0 0.5rem;
@@ -31,7 +31,7 @@
   font-size: 0.8rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: #71717a;
+  color: var(--muted, #7a84a3);
   margin: 0 0 1.5rem;
 }
 

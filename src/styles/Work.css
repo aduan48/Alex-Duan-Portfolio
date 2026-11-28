@@ -1,50 +1,114 @@
-
-
-.project-header {
-  display: flex;
-  justify-content: space-between; /* Pushes title to the left, links to the right */
-  align-items: flex-end;          /* Aligns baseline/bottom edges perfectly */
-  border-bottom: 1px solid #eee;  /* Optional: adds a nice baseline anchor */
-  padding-bottom: 5px;            /* Optional: spacing above paragraph */
-  margin-bottom: 15px;            /* Spacing between header and description */
-}
-
-.project-title h2 {
-  margin: 0;                     /* Removes default browser margins messing up alignment */
-  line-height: 1;                /* Keeps the bounding box tight to the text bottom */
-}
-
-.work-links {
-  display: flex;
-  align-items: center;           /* Ensures the links themselves share a center line */
-}
-
-/* --- Your existing CSS (with a slight tweak) --- */
+/* Projects page: light, Swiss-style layout matching the home page.
+   Colors come from the shared palette in index.css. Each project block gets
+   --project-accent from its type in Work.jsx: blue = website, plum-brown = graphic design. */
 
 .Work {
-  padding-top: 100px; /* Slightly more breathing room from navbar */
+  padding-top: calc(65px + 5rem); /* clears the fixed navbar */
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   padding-left: 20%;
   padding-right: 20%;
-  
-  /* NEW: Keeps the layout from stretching endlessly on massive monitors */
   max-width: 1500px;
-  margin: 0 auto; 
+  margin: 0 auto;
   margin-bottom: 200px;
+  color: var(--ink);
 }
 
+/* Big flush-left heading sitting on a hairline rule, like the home hero */
+.Work h1 {
+  color: var(--ink);
+  font-size: clamp(2.75rem, 6vw, 5rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  text-align: left;
+  margin: 0 0 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Color key under the heading */
+.work-legend {
+  display: flex;
+  gap: 1.75rem;
+  margin-bottom: 3.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.work-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.work-legend span::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--project-accent);
+}
+
+.Work .project-block {
+  text-align: left;
+  margin-bottom: 4rem;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between; /* title left, links right */
+  align-items: flex-end;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.project-title {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+}
+
+/* Small colored number before each title (matches the sidebar minimap) */
+.project-index {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--project-accent);
+}
+
+.project-title h2,
+.Work h2 {
+  margin: 0;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.5px;
+}
+
+.work-links {
+  display: flex;
+  align-items: center;
+}
+
+/* Links keep the bracket hover from the navbar, in navy turning to the project's color */
 .Work a {
-  color: white; 
+  color: var(--ink);
   text-decoration: none;
-  margin-left: 20px;            /* Tweak: Changed from 'margin: 0 20px' so the right link stays flush right */
+  margin-left: 20px;
   margin-right: 0;
-  font-size: 16px; 
-  font-weight: 700; 
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
   position: relative;
   display: inline-block;
-  transition: opacity 0.2s ease;
+  transition: color 0.2s ease;
+}
+
+.Work a:hover {
+  color: var(--project-accent);
 }
 
 .Work a::before, .Work a::after {
@@ -61,46 +125,28 @@
   transform: translateX(0);
 }
 
-.content{
-
-  padding-top: 10px;
-  padding-bottom: 1em;
-  padding-left: 10px;
-  padding-right: 12px;
-  border-radius: 12px;
-
-  background: rgba(255, 255, 255, 0.06);
+/* Description card: white panel with a hairline border and the project's color on top */
+.content {
+  padding: 2rem 2.25rem;
   border-radius: 20px;
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(120%);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--project-accent);
+  box-shadow: 0 1px 2px rgba(10, 26, 74, 0.04);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.project-block:hover .content {
+  box-shadow: 0 18px 40px rgba(10, 26, 74, 0.08);
+  transform: translateY(-3px);
 }
 
 .Work p {
-  color: rgb(235, 235, 235);
-  font-size: 16px;
-  line-height: 1.6;
-  text-align: justify;
-
-  
-}
-
-.Work .project-block{
-  text-align: left;
-  margin-bottom: 60px;
-}
-
-.Work h1 {
-  color: white;
-  margin-top: 0;           /* Prevents browser-default margins from altering the layout calculation */
-  margin-bottom: 20px;
-  text-align: center;    
-  line-height: 1;
-  letter-spacing: 2px;  
-}
-
-.Work h2{
-  color: white; 
+  color: var(--body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: left; /* flush left, ragged right reads cleaner than justified */
+  margin: 0;
 }
 
 .gradient-canvas {
@@ -113,7 +159,7 @@
   pointer-events: none;
 }
 
-/* --- SLEEK SIDEBAR MINIMAP STRUCTURE --- */
+/* --- SIDEBAR MINIMAP --- */
 .work-minimap {
   position: fixed;
   left: 3%;
@@ -128,26 +174,25 @@
   user-select: none;
 }
 
-/* Vertical track architecture line */
+/* Vertical track line */
 .minimap-track-wrapper {
   width: 2px;
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--line);
   position: relative;
   border-radius: 2px;
   overflow: hidden;
 }
 
-/* Fluid dynamic filler bar */
+/* Progress filler */
 .minimap-progress-bar {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  background: #ffffff;
+  background: var(--ink); /* neutral: blue and plum-brown are reserved for project types */
   transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-/* Text groups stack mapping box */
 .minimap-labels {
   display: flex;
   flex-direction: column;
@@ -155,13 +200,12 @@
   height: 100%;
 }
 
-/* Individual node row behaviors */
 .minimap-node {
   display: flex;
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  opacity: 0.25;
+  opacity: 0.3;
   transform: translateX(-4px);
   transition: opacity 0.4s cubic-bezier(0.25, 1, 0.3, 1), transform 0.4s cubic-bezier(0.25, 1, 0.3, 1);
 }
@@ -169,22 +213,20 @@
 .node-number {
   font-size: 13px;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
 }
 
 .node-title {
   font-size: 11px;
   letter-spacing: 0.15em;
   font-weight: 700;
-  color: #fff;
+  color: var(--ink);
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   transform: translateX(-10px);
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
-
-/* --- INTERACTIVE STATE STATES --- */
 
 /* Reveal full label when hovered */
 .minimap-node:hover {
@@ -196,10 +238,14 @@
   transform: translateX(0px);
 }
 
-/* Active index tracking state via Intersection Observer variables */
+/* Active project (set by the IntersectionObserver in Work.jsx) */
 .minimap-node.active {
   opacity: 1;
   transform: translateX(0px);
+}
+
+.minimap-node.active .node-number {
+  color: var(--project-accent);
 }
 
 .minimap-node.active .node-title {
@@ -207,9 +253,8 @@
   transform: translateX(0px);
 }
 
-
-.work-links-mobile{
-    display: none;
+.work-links-mobile {
+  display: none;
 }
 
 @media only screen and (max-width: 1200px) {
@@ -225,15 +270,12 @@
     display: none !important;
   }
 
-  .work-links-mobile{
+  .work-links-mobile {
     display: flex;
-    align-items: center;   
+    align-items: center;
     justify-content: left;
     margin-top: -0.5em;
     margin-left: -1em;
     margin-bottom: .5em;
   }
-
 }
-
-/* Responsive clean breakpoint hide for small phone form factors */

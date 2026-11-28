@@ -108,3 +108,23 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+/* Brand palette for the light pages (Home, About, Projects), pulled from the hero gradient */
+.Home,
+.About,
+.Work {
+  --ink: #0a1a4a;        /* deep navy: headings, buttons, dark bands */
+  --body: #4a5578;       /* body text */
+  --muted: #7a84a3;
+  --accent: #0133ff;     /* electric blue from the hero gradient: buttons, links, highlights */
+  /* Project-type colors: each one always means the same kind of work */
+  --web: #0133ff;        /* websites (electric blue) */
+  --design: #6e3466;     /* graphic design (the gradient's plum-brown) */
+  --tint: #f3f6ff;       /* cool off-white background */
+  --line: #e1e7f5;
+}
+
+/* Pages without the fluid canvas (body class set in App.jsx) */
+body.plain-page {
+  background-color: #f3f6ff;
+}

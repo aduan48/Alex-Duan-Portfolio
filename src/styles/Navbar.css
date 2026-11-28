@@ -150,3 +150,17 @@
 
 
 }
+
+/* Light navbar: frosted white with navy text. Used past the home hero (nav-on-light, set
+   in Home.jsx) and on pages without the fluid canvas (plain-page, set in App.jsx). */
+body.nav-on-light .navbar,
+body.plain-page .navbar {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body.nav-on-light .navbar a,
+body.nav-on-light .navbar .toggle-btn,
+body.plain-page .navbar a,
+body.plain-page .navbar .toggle-btn {
+  color: #0a1a4a;
+}

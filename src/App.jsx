@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import { BrowserRouter as Router, Route, Routes, useLocation } from 'react-router-dom'; 
 import { Navigate } from 'react-router-dom';
@@ -15,6 +15,18 @@ import { AnimatePresence } from 'framer-motion';
 import ScrollToTop from './ScrollToTop';
 
 import FluidCanvas from './components/FluidCanvas';
+
+// Pages that use a plain light background instead of the fluid canvas
+const PLAIN_PAGES = ['/about', '/projects'];
+
+function BackgroundCanvas() {
+  const { pathname } = useLocation();
+  const plain = PLAIN_PAGES.includes(pathname);
+  useEffect(() => {
+    document.body.classList.toggle('plain-page', plain);
+  }, [plain]);
+  return plain ? null : <FluidCanvas className="gradient-canvas" />;
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -46,7 +58,7 @@ function App() {
 
       <Router>
         <ScrollToTop />
-        <FluidCanvas className="gradient-canvas" />
+        <BackgroundCanvas />
         <Navbar />
         <AnimatedRoutes />
       </Router>
