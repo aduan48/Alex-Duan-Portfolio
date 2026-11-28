@@ -165,8 +165,8 @@
 .non-hero {
   position: relative;
   z-index: 2;
-  background-color: rgba(181, 222, 255, 0.3);
-   /* Let the fixed canvas show through the whole page */
+  color: #0a0a0a;
+  /* Transparent so the fixed gradient shows through the design peek; the other sections paint white (see LIGHT SECTIONS) */
 }
 
 
@@ -266,13 +266,11 @@
 
 .featured-section {
   max-width: 100%;
-  margin-top: 0;
-  margin: 0 10%;
-  padding: 0 2rem;
+  margin: 0;
+  padding: 0 calc(10% + 2rem) 5%; /* padding, not margin, so the white background reaches the edges */
   position: relative;
   z-index: 2;
   text-align: center;
-  margin-bottom: 5%;
 }
 
 .featured-section h2 {
@@ -397,4 +395,115 @@
   .card-preview {
     display: none; /* no floating preview on touch devices */
   }
+}
+
+/* ==========================================================================
+   LIGHT SECTIONS
+   Only the hero and the design peek show the gradient; everything else on the
+   home page sits on white with dark text, hairline borders and no glass.
+   Scoped to .Home because Contact and Footer are shared with other pages.
+   ========================================================================== */
+
+.Home .featured-section,
+.Home .carousel,
+.Home .contact-section,
+.Home .footer {
+  background: #ffffff;
+}
+
+.Home .carousel {
+  margin: 0;
+  padding: 75px 0;
+}
+
+.Home .featured-section h2,
+.Home .case-study-step-content h3,
+.Home .project-card h3,
+.Home .contact-us h2 {
+  color: #0a0a0a;
+}
+
+.Home .case-study-step-content p,
+.Home .project-card p,
+.Home .contact-us p {
+  color: #52525b;
+}
+
+/* Cards: flat white panels with a hairline border instead of frosted glass */
+.Home .case-study-step-content,
+.Home .project-card,
+.Home .contact-us {
+  background: #fafafa;
+  border: 1px solid #ececec;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.Home .case-study-step-header {
+  border-bottom-color: #e4e4e7;
+}
+
+/* Shared rhythm: one heading size, one corner radius, one content width */
+.Home .contact-us h2 {
+  font-size: 2rem;
+  letter-spacing: 1px;
+}
+
+.Home .contact-us {
+  margin: 0 calc(10% + 2rem);
+  border-radius: 20px;
+}
+
+.Home .project-card:hover {
+  background: #ffffff;
+  border-color: #d4d4d8;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.06);
+}
+
+.Home .project-tag {
+  color: #71717a;
+}
+
+.Home .project-tech span {
+  background: #ffffff;
+  border-color: #e4e4e7;
+  color: #3f3f46;
+}
+
+/* Buttons on white: solid black (the hero keeps its white buttons) */
+.Home .non-hero .btn-primary,
+.Home button[type="submit"] {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  border-color: #0a0a0a;
+}
+
+.Home .non-hero .btn-primary:hover,
+.Home button[type="submit"]:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.Home .contact-us input,
+.Home .contact-us textarea {
+  background-color: #ffffff;
+  border: 1px solid #e4e4e7;
+}
+
+.Home .footer {
+  color: #71717a;
+  border-top: 1px solid #ececec;
+  border-bottom: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Navbar over white sections (body class set by Home.jsx once the hero scrolls away) */
+body.nav-on-light .navbar {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+body.nav-on-light .navbar a,
+body.nav-on-light .navbar .toggle-btn {
+  color: #0a0a0a;
 }

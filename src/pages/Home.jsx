@@ -8,7 +8,7 @@ import dragonsHomepageDemo from '../dragons_website/homepage_demo.mp4';
 import clubHockeyHomepageDemo from '../colby_website/homepage_demo.mp4'
 import soccerPreview from '../colby_portfolio/soccer_preview.mp4'
 import '../styles/Home.css';
-import Carousel from '../components/Carousel'
+import DesignPeek from '../components/DesignPeek'
 
 const projects = [
   {
@@ -68,6 +68,19 @@ const handleMouseEnter = (video) => {
     );
     return () => {
       gsap.to(heroRef.current, { y: '-50%', opacity: 0, duration: 0.8, ease: 'power4.in' });
+    };
+  }, []);
+
+  // Navbar switches to dark text once the hero has scrolled out from under it (65px = navbar height)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => document.body.classList.toggle('nav-on-light', !entry.isIntersecting),
+      { rootMargin: `0px 0px -${window.innerHeight - 65}px 0px` }
+    );
+    observer.observe(heroRef.current);
+    return () => {
+      observer.disconnect();
+      document.body.classList.remove('nav-on-light');
     };
   }, []);
 
@@ -238,7 +251,8 @@ const handleMouseEnter = (video) => {
           </div>
         </section>
 
-        <Carousel />
+        <DesignPeek />
+
 
         {/* VALUE PROP BANNER */}
         <div className='contact-section' id = 'contact-section' ref={contactRef}>

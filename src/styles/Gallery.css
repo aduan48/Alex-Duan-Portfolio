@@ -154,7 +154,7 @@ body.gallery-page.gallery-can-scroll .img-previews {
 
 /* --- LAYOUT MATRIXES --- */
 .gallery-body .gallery.layout-1-gallery { position: absolute; width: 100%; height: 100%; transform: translateX(0%); margin-top: 20px; }
-.gallery-body .gallery.layout-1-gallery .img { position: absolute; width: 100px; aspect-ratio: 8.5 / 11; }
+.gallery-body .gallery.layout-1-gallery .img { position: absolute; }
 
 .gallery-body .gallery.layout-2-gallery { padding-top: 0.5em; position: fixed; top: 50%; left: 10%; transform: translateX(0%); }
 .gallery-body .gallery.layout-2-gallery .img { width: 75px; height: 100px; margin-bottom: 1em; }
@@ -169,7 +169,18 @@ body.gallery-page.gallery-can-scroll .img-previews {
   overflow: hidden;
 }
 
-.gallery-body .gallery .img img {
+/* Repeated copies on the Gallery tab's infinite canvas (placed by JS) */
+.gallery-body .gallery .img-clone {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* Gallery tab is a draggable canvas */
+body.gallery-page.gallery-canvas { cursor: grab; touch-action: none; user-select: none; }
+body.gallery-page.gallery-dragging { cursor: grabbing; }
+
+.gallery-body .gallery .img img,
+.gallery-body .gallery .img-clone img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -177,36 +188,15 @@ body.gallery-page.gallery-can-scroll .img-previews {
   display: block;
 }
 
-/* --- LAYOUT 1 PIN PLACEMENTS ---
-   Snap-to-grid: 7 columns (0â€“6) spread edge to edge, 4 rows (0â€“3).
-   Every thumb in the same column lines up exactly. */
-.gallery-body .layout-1-gallery .img {
-  --thumb-w: 100px;
-  left: calc(2em + (100% - 4em - var(--thumb-w)) * var(--col, 0) / 6);
-  top: calc(var(--row, 0) * 22.5%);
+/* --- LAYOUT 1 GRID ---
+   Each cell's --x / --y comes from infiniteCanvas.js (cellPosition); size from --thumb-w / --thumb-h. */
+.gallery-body .layout-1-gallery .img,
+.gallery-body .gallery .img-clone {
+  left: var(--x);
+  top: var(--y);
+  width: var(--thumb-w);
+  height: var(--thumb-h);
 }
-
-/* Row 0 */
-.gallery-body .layout-1-gallery #img1  { --row: 0; --col: 0; }
-.gallery-body .layout-1-gallery #img2  { --row: 0; --col: 1; }
-.gallery-body .layout-1-gallery #img3  { --row: 0; --col: 3; }
-.gallery-body .layout-1-gallery #img4  { --row: 0; --col: 4; }
-
-/* Row 1 */
-.gallery-body .layout-1-gallery #img5  { --row: 1; --col: 0; }
-.gallery-body .layout-1-gallery #img6  { --row: 1; --col: 2; }
-.gallery-body .layout-1-gallery #img7  { --row: 1; --col: 5; }
-.gallery-body .layout-1-gallery #img8  { --row: 1; --col: 6; }
-
-/* Row 2 */
-.gallery-body .layout-1-gallery #img9  { --row: 2; --col: 0; }
-.gallery-body .layout-1-gallery #img10 { --row: 2; --col: 4; }
-.gallery-body .layout-1-gallery #img13 { --row: 2; --col: 2; }  /* 13+ slide galleries */
-
-/* Row 3 */
-.gallery-body .layout-1-gallery #img11 { --row: 3; --col: 0; }
-.gallery-body .layout-1-gallery #img12 { --row: 3; --col: 4; }
-.gallery-body .layout-1-gallery #img14 { --row: 3; --col: 3; }  /* 14+ slide galleries */
 
 .gallery-body .minimap {
   position: fixed;
