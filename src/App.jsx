@@ -14,18 +14,17 @@ import About from './pages/About';
 import { AnimatePresence } from 'framer-motion';
 import ScrollToTop from './ScrollToTop';
 
-import FluidCanvas from './components/FluidCanvas';
-
-// Pages that use a plain light background instead of the fluid canvas
+// Pages with a plain light background: body gets 'plain-page', which sets the background,
+// navbar and footer colors (index.css, Navbar.css, About.css). The fluid canvas lives in Home.jsx.
 const PLAIN_PAGES = ['/about', '/projects'];
 
-function BackgroundCanvas() {
+function PlainPageClass() {
   const { pathname } = useLocation();
   const plain = PLAIN_PAGES.includes(pathname);
   useEffect(() => {
     document.body.classList.toggle('plain-page', plain);
   }, [plain]);
-  return plain ? null : <FluidCanvas className="gradient-canvas" />;
+  return null;
 }
 
 function AnimatedRoutes() {
@@ -58,7 +57,7 @@ function App() {
 
       <Router>
         <ScrollToTop />
-        <BackgroundCanvas />
+        <PlainPageClass />
         <Navbar />
         <AnimatedRoutes />
       </Router>

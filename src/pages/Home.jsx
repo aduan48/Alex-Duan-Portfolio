@@ -11,6 +11,7 @@ import '../styles/Home.css';
 // 2100px source; the build makes a 400px copy for the hero (vite-imagetools)
 import heroLogo from '../assets/portfolio-logo-w.png?w=400';
 import DesignPeek from '../components/DesignPeek'
+import FluidCanvas from '../components/FluidCanvas';
 
 const projects = [
   {
@@ -132,6 +133,8 @@ const handleMouseEnter = (video) => {
 
   return (
     <div className='Home'>
+      {/* Moving gradient background, seen through the hero and the design peek */}
+      <FluidCanvas />
 
 
       {/* HERO SECTION */}

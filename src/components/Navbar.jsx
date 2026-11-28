@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import '../styles/Navbar.css';
+import resume from '../assets/Alexander Duan Resume.pdf';
 
 function Navbar() {
   const [openLinks, setOpenLinks] = useState(true);
@@ -38,6 +39,7 @@ function Navbar() {
         
         <Link to="/projects"> PROJECTS </Link>
         <a href="#contact" onClick={handleContactClick}> CONTACT </a>
+        <a href={resume} target="_blank" rel="noopener noreferrer"> RESUME </a>
       </div>
       
       <div className='rightSide'> 

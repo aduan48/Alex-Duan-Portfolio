@@ -4,6 +4,7 @@ import Footer from '../components/Footer';
 import { useLocation } from 'react-router-dom'; // FIX: Imported useLocation hook
 import transition from '../transitionGallery'
 import '../styles/About.css';
+import resume from '../assets/Alexander Duan Resume.pdf';
 
 function About() {
 
@@ -46,6 +47,14 @@ function About() {
                 <span className='contact-label'>PHONE</span>
                 <a href="tel:+17745035101" className='contact-link'>
                   +1 (774) 503-5101
+                </a>
+              </div>
+
+              {/* RESUME ITEM */}
+              <div className='contact-item'>
+                <span className='contact-label'>RESUME</span>
+                <a href={resume} target="_blank" rel="noopener noreferrer" className='contact-link'>
+                  View résumé (PDF) →
                 </a>
               </div>
 
