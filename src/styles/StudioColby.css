@@ -1,0 +1,60 @@
+/* Studio at Colby case study (src/pages/StudioColby.jsx). Deck styles come from ClubHockey.css
+   via SlideDeck; this file only adds the architecture diagram. Studio accent: #75a6f6 */
+
+.studio-body .slide-inner-content {
+  margin-top: 8%;
+}
+
+.studio-body code {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9em;
+  color: #75a6f6;
+}
+
+/* Architecture slide: SVG version of the README's mermaid chart */
+.studio-body .studio-arch {
+  display: block;
+  width: 100%;
+  max-height: 42vh;
+  margin: 0.5rem 0 1rem;
+}
+
+.studio-body .arch-box {
+  fill: rgba(46, 49, 146, 0.35);
+  stroke: #75a6f6;
+  stroke-width: 1.5;
+}
+
+.studio-body .arch-edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+}
+
+.studio-body .arch-arrowhead {
+  fill: rgba(255, 255, 255, 0.75);
+}
+
+.studio-body .studio-arch text {
+  text-anchor: middle;
+  fill: #ffffff;
+}
+
+.studio-body .arch-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.studio-body .arch-sub {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.studio-body .arch-label {
+  font-size: 12px;
+  font-style: italic;
+  fill: #75a6f6 !important;
+  paint-order: stroke;
+  stroke: #000000;
+  stroke-width: 4px;
+}

@@ -10,7 +10,7 @@ import showcase3d from '../morrow/showcase_3d.mp4';
 import proposalPdf from '../morrow/proposal_pdf.webp';
 
 const LIVE_URL = 'https://plsfixthisshit.work';
-const PRIZE_URL = 'https://www.mlh.com/events/whack-wellesley-hackathon/prizes';
+const PRIZE_URL = 'https://devpost.com/software/morrow-hn5qkg?_gl=1*v067z0*_gcl_au*MTQ5NjEzMDU5Mi4xNzk1NDQ4ODAz*_ga*MzE0ODEyNTgyLjE3OTU0NDg4MDM.*_ga_0YHJK3Y10M*czE3OTYwNzM4NjckbzQkZzAkdDE3OTYwNzM4NjckajYwJGwwJGgw';
 
 // Story: what it is → the city → the problem → how it works → the walkthrough →
 // my part (the 3D) → the 3D up close (recording) → how AI was used → the result (the real PDF) → the brand → try it

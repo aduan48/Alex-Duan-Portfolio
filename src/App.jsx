@@ -11,6 +11,7 @@ import ClubHockey from './pages/ClubHockey'
 import Dragons from './pages/Dragons';
 import Freelance from './pages/Freelance'
 import Morrow from './pages/Morrow';
+import StudioColby from './pages/StudioColby';
 import About from './pages/About';
 import { AnimatePresence } from 'framer-motion';
 import ScrollToTop from './ScrollToTop';
@@ -44,6 +45,7 @@ function AnimatedRoutes() {
         <Route path="/projects/dragons" element={<Dragons />} />
         <Route path="/projects/freelance" element={<Freelance />} />
         <Route path="/projects/morrow" element={<Morrow />} />
+        <Route path="/projects/studio-colby" element={<StudioColby />} />
       </Routes>
     </AnimatePresence>
   );

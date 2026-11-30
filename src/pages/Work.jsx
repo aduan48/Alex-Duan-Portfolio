@@ -12,6 +12,16 @@ const PROJECTS = [
     description: "Winner of the MLH Build Your Hackathon A-Team with SpaceXSI prize at WHACK 2026. MORROW rebuilds any US city in 3D from open map data, finds accessibility barriers like stairs with no ramp and missing sidewalks, previews a fix in place, measures what it changes with a routing engine, and drafts a town-hall proposal with Gemini from facts the server checks first. I built the 3D showcase, turning OpenStreetMap and Overture Maps data into a fast, walkable city in React Three Fiber, and designed the logo and branding, working with Cursor and Grok Bot throughout the build.",
   },
   {
+    title: "THE STUDIO AT COLBY",
+    type: 'web',
+    view: "/projects/studio-colby",
+    links: [
+      { label: "SITE", href: "https://thestudioatcolby.org/" },
+      { label: "GITHUB", href: "https://github.com/aduan48/Colby-Studio" },
+    ],
+    description: "A full-stack booking platform for Colby College's student-run recording studio. Students pick a day and an open slot with a student engineer and get a confirmation email, while managers see every booking in a shared Google Sheet and a password-protected admin dashboard. React and Vite on the front end, an Express and SQLite API on the back end with a UNIQUE constraint that makes double booking impossible, server-side password layers with timing-safe checks and rate limiting, and a one-command deploy to Nginx and PM2 on AWS Lightsail.",
+  },
+  {
     title: "EAST COAST DRAGONS",
     type: 'web',
     view: "/projects/dragons",
