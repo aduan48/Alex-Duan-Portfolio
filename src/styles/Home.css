@@ -401,7 +401,7 @@
 
 
 .contact-section {
-  padding: 8rem 0 10em; /* breathing room after the design peek */
+  padding: 5rem 0;
 }
 
 
@@ -453,7 +453,7 @@
 
 /* Section backgrounds: tint -> (peek) white -> soft blue -> navy footer */
 .Home .featured-section { background: var(--tint); }
-.Home .contact-section { background: linear-gradient(180deg, var(--tint) 0%, #e6f4ff 100%); }
+.Home .contact-section { background: var(--ink); }
 .Home .footer {
   background: var(--ink);
   color: rgba(255, 255, 255, 0.6);
@@ -465,14 +465,12 @@
 /* Type */
 .Home .featured-section h2,
 .Home .case-study-step-content h3,
-.Home .project-card h3,
-.Home .contact-us h2 {
+.Home .project-card h3 {
   color: var(--ink);
 }
 
 .Home .case-study-step-content p,
-.Home .project-card p,
-.Home .contact-us p {
+.Home .project-card p {
   color: var(--body);
 }
 
@@ -515,8 +513,7 @@
 
 /* Cards: flat white panels with a hairline border instead of frosted glass */
 .Home .case-study-step-content,
-.Home .project-card,
-.Home .contact-us {
+.Home .project-card {
   background: #ffffff;
   border: 1px solid var(--line);
   box-shadow: 0 1px 2px rgba(10, 26, 74, 0.04);
@@ -537,7 +534,17 @@
 .Home .contact-us {
   margin: 0 calc(10% + 2rem);
   border-radius: 20px;
+  /* faint panel on the navy band, matching the footer below */
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  color: #ffffff;
 }
+
+.Home .contact-us h2 { color: #ffffff; }
+.Home .contact-us p { color: rgba(255, 255, 255, 0.7); }
 
 /* Project cards: top bar + tag in the project's type color (--card-accent, set per card in Home.jsx) */
 
@@ -563,8 +570,7 @@
 }
 
 /* Buttons on light sections: navy, turning electric blue on hover (the hero keeps its white buttons) */
-.Home .non-hero .btn-primary,
-.Home button[type="submit"] {
+.Home .non-hero .btn-primary {
   background-color: var(--ink);
   color: #ffffff;
   border-color: var(--ink);
@@ -572,6 +578,7 @@
 
 .Home .non-hero .btn-primary:hover,
 .Home button[type="submit"]:hover {
+  color: #ffffff;
   background-color: var(--accent);
   border-color: var(--accent);
   box-shadow: 0 8px 20px rgba(1, 51, 255, 0.25);

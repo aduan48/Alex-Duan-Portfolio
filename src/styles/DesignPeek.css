@@ -1,6 +1,6 @@
 /* Home page "graphic design peek" (components/DesignPeek.jsx)
-   A white section, exactly one screen tall, with a rounded window that shows the
-   page's gradient behind the draggable photos. */
+   One screen tall. The draggable canvas fills the whole section; frosted-glass strips
+   (same blur as the navbar) sit on top and bottom, so photos slide underneath them. */
 .design-peek {
   position: relative;
   z-index: 2;
@@ -8,20 +8,36 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 3rem 0 3rem; /* top clears the fixed navbar; the window spans the full width */
-  overflow: hidden; /* clips the frame's white surround to this section */
+  justify-content: space-between;
+  overflow: hidden;
   text-align: center;
 }
 
-/* Text sits above the frame's white surround */
-.design-peek h2,
-.design-peek-hint {
+/* Apple glassmorphism, tinted dark so the white text stays readable over light photos */
+.design-peek-glass {
   position: relative;
   z-index: 1;
+  pointer-events: none; /* drags pass through to the canvas underneath */
+  background: rgba(10, 26, 74, 0.35);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  backdrop-filter: blur(20px) saturate(120%);
+}
+
+/* Masks fade the glass (blur and tint) out toward the photos, so there's no hard edge */
+.design-peek-head {
+  padding: 3rem 0 3rem; /* top clears the fixed navbar; extra bottom room for the fade */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+}
+
+.design-peek-foot {
+  height: 4.5rem;
+  -webkit-mask-image: linear-gradient(to top, #000 30%, transparent);
+  mask-image: linear-gradient(to top, #000 30%, transparent);
 }
 
 .design-peek h2 {
-  color: var(--ink, #0a1a4a);
+  color: #ffffff;
   font-size: 2rem;
   letter-spacing: 1px;
   margin: 0 0 0.5rem;
@@ -31,19 +47,16 @@
   font-size: 0.8rem;
   letter-spacing: 2px;
   text-transform: uppercase;
-  color: var(--muted, #7a84a3);
-  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
 }
 
-/* The window onto the canvas. Its huge white shadow paints the rest of the section white,
-   so only this rounded area shows the gradient (a background would cover it instead). */
+/* The canvas, behind the glass */
 .design-peek-frame {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 0;
-  flex: 1;
-  min-height: 0;
   overflow: hidden;
-  box-shadow: 0 0 0 100vmax #ffffff;
   touch-action: pan-y; /* phones: vertical swipes still scroll the page, sideways drags pan */
 }
 

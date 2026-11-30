@@ -31,8 +31,10 @@ function DesignPeek() {
 
   return (
     <section className="design-peek">
-      <h2>GRAPHIC DESIGN</h2>
-      <p className="design-peek-hint">Drag to explore</p>
+      <div className="design-peek-glass design-peek-head">
+        <h2>GRAPHIC DESIGN</h2>
+        <p className="design-peek-hint">Drag to explore</p>
+      </div>
 
       <div className="design-peek-frame" ref={frameRef}>
         <div className="design-peek-grid" ref={gridRef} style={{ '--thumb-w': `${grid.thumbW}px`, '--thumb-h': `${grid.thumbH}px` }}>
@@ -46,6 +48,7 @@ function DesignPeek() {
           })}
         </div>
       </div>
+      <div className="design-peek-glass design-peek-foot" aria-hidden="true" />
     </section>
   );
 }
