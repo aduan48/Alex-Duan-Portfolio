@@ -33,6 +33,9 @@ function About() {
                   <p>
                     Design makes me a better engineer. I start from the person using what I build, I sweat the details of layout and interaction, and I can take a feature from first sketch to shipped code. I’m looking for software engineering roles where I can build products end to end.
                   </p>
+                  <p>
+                    Outside of work, you’ll find me on the ice playing hockey, doing improv, or carving blocks for printmaking. Hockey keeps me competitive, improv keeps me quick on my feet, and printmaking reminds me that good design comes from patience and process.
+                  </p>
                 </div>   
             </div>
           <div className='contact-content'>

@@ -8,8 +8,8 @@ import dragonsHomepageDemo from '../dragons_website/homepage_demo.mp4';
 import clubHockeyHomepageDemo from '../colby_website/homepage_demo.mp4'
 import soccerPreview from '../colby_portfolio/soccer_preview.mp4'
 import '../styles/Home.css';
-// 2100px source; the build makes a 400px copy for the hero (vite-imagetools)
-import heroLogo from '../assets/portfolio-logo-w.png?w=400';
+// the build makes a 440px copy for the hero (vite-imagetools)
+import heroPhoto from '../assets/headshot.jpg?w=440';
 import DesignPeek from '../components/DesignPeek'
 import FluidCanvas from '../components/FluidCanvas';
 
@@ -140,9 +140,9 @@ const handleMouseEnter = (video) => {
       {/* HERO SECTION */}
       <div className='hero' ref={heroRef}>
         <div className='hero-content'>
+          <img className='hero-photo' src={heroPhoto} alt='Portrait of Alex Duan' />
           <h1>ALEX DUAN</h1>
           <p className='hero-tagline'>Graphic Design · Website Design & Development</p>
-          <img className='hero-logo' src={heroLogo} alt='' aria-hidden='true' />
           <div className='hero-actions'>
             <a href='#featured-work' className='hero-link' onClick={scrollToFeatured}>
               View Featured Projects <span aria-hidden='true'>→</span>
