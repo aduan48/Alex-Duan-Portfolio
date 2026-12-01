@@ -114,6 +114,8 @@
 .navbar a::before { content: "["; left: -12px; transform: translateX(-10px); }
 .navbar a::after { content: "]"; right: -12px; transform: translateX(10px); }
 
+/* Current page (NavLink adds .active): keep its brackets showing */
+.navbar a.active::before, .navbar a.active::after,
 .navbar a:hover::before, .navbar a:hover::after {
   opacity: 1;
   transform: translateX(0);
@@ -146,6 +148,11 @@
   .leftSide,.rightSide {
     display: none !important;
   }
+
+  /* Phones: tighter links so all four fit across */
+  .navbar a { margin: 0 10px; font-size: 13px; }
+  .navbar a::before { left: -9px; }
+  .navbar a::after { right: -9px; }
 
 
 

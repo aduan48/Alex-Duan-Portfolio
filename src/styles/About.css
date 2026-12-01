@@ -122,3 +122,119 @@ body.plain-page .footer {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* Heading + circular headshot share the hairline rule */
+.about-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-header h1 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.headshot {
+  width: clamp(96px, 14vw, 180px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 0; /* face sits in the top third of the portrait */
+  border: 3px solid var(--ink);
+  flex-shrink: 0;
+}
+
+/* Phones: stack the photo above the heading */
+@media (max-width: 600px) {
+  .about-header {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+}
+
+.headshot-spacer {
+  display: none;
+}
+
+/* Desktop: the headshot pokes above the heading and bites a circle out of the rule and
+   the card, with the text wrapping around it. The vars mirror the h1 sizes above. */
+@media (min-width: 900px) {
+  .about-text {
+    position: relative;
+    --d: clamp(220px, 22vw, 300px);                         /* photo diameter */
+    --gap: 14px;                                            /* empty ring around the photo */
+    --r: 2.5rem;                                            /* photo's right edge inset from the card */
+    --cy: -1rem;                                            /* photo center, relative to the card's top edge */
+    --head: calc(clamp(2.75rem, 6vw, 5rem) * 0.85 + 2.75rem + 1px); /* h1 line + padding + rule + margin */
+  }
+
+  /* --hole is set per element so var(--hole-y) resolves against that element's own value */
+  .about-header h1,
+  .about-text .info {
+    --hole: radial-gradient(circle at calc(100% - var(--r) - var(--d) / 2) var(--hole-y),
+              transparent calc(var(--d) / 2 + var(--gap)), #000 calc(var(--d) / 2 + var(--gap) + 1px));
+  }
+
+  /* Rule moves onto the h1 so masking it doesn't also hide the photo */
+  .about-header {
+    display: block;
+    padding: 0;
+    border: none;
+  }
+
+  .about-header h1 {
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+    --hole-y: calc(var(--head) + var(--cy));
+    -webkit-mask: var(--hole);
+    mask: var(--hole);
+  }
+
+  .about-text .info {
+    --hole-y: var(--cy);
+    -webkit-mask: var(--hole);
+    mask: var(--hole);
+  }
+
+  .headshot {
+    position: absolute;
+    z-index: 2;
+    width: var(--d);
+    right: var(--r);
+    top: calc(var(--head) + var(--cy) - var(--d) / 2);
+  }
+
+  /* Invisible float shaped like the hole, so paragraphs wrap around the photo */
+  .headshot-spacer {
+    display: block;
+    float: right;
+    margin: -2.5rem -2.5rem 0 0; /* reach into the card's padding to its top-right corner */
+    width: calc(var(--r) + var(--d) + var(--gap));
+    height: calc(var(--cy) + var(--d) / 2 + var(--gap));
+    shape-outside: circle(calc(var(--d) / 2 + var(--gap)) at calc(100% - var(--r) - var(--d) / 2) var(--cy)) border-box;
+  }
+}
+
+/* Desktop: outline the bite so the card's top edge curves around the photo.
+   Clipped to start at the card's top, so it only draws the part inside the card. */
+@media (min-width: 900px) {
+  .about-text::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    box-sizing: border-box;
+    width: calc(var(--d) + 2 * var(--gap));
+    aspect-ratio: 1;
+    right: calc(var(--r) - var(--gap));
+    top: calc(var(--head) + var(--cy) - var(--d) / 2 - var(--gap));
+    border: 3px solid var(--ink); /* matches the card's top edge */
+    border-radius: 50%;
+    clip-path: inset(calc(var(--d) / 2 + var(--gap) - var(--cy)) 0 0 0);
+  }
+}

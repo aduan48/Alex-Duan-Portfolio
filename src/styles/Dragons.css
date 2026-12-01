@@ -352,3 +352,8 @@
   z-index: 999;
   top: 91%;
 }
+/* Phones: keep the two footer labels apart */
+@media (max-width: 900px) {
+  .page-footer { padding: 1rem; gap: 1rem; }
+  .page-footer p { font-size: 12px; }
+}

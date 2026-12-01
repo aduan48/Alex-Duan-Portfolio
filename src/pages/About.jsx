@@ -5,6 +5,7 @@ import { useLocation } from 'react-router-dom'; // FIX: Imported useLocation hoo
 import transition from '../transitionGallery'
 import '../styles/About.css';
 import resume from '../assets/Alexander Duan Resume.pdf';
+import headshot from '../assets/headshot.jpg';
 
 function About() {
 
@@ -14,8 +15,12 @@ function About() {
 
          <div className='about-content'>
             <div className='about-text'>
-                <h1>ABOUT ME</h1> 
+                <div className='about-header'>
+                  <h1>ABOUT ME</h1>
+                  <img src={headshot} alt='Headshot of Alex Duan' className='headshot' />
+                </div>
                <div className='info'>
+                  <span className='headshot-spacer' aria-hidden='true' />
                   <p>
                     I’m Alex Duan, a Math and Computer Science student at Colby College and a software developer who designs. I care as much about how a product looks and feels as about how it’s built, and I like owning both halves: the interface people touch and the systems behind it.
                   </p>

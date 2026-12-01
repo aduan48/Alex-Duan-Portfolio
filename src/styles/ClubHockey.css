@@ -330,3 +330,8 @@
   align-items: center;
   margin-top: 1rem; /* Adds some separation from the content above */
 }
+/* Phones: keep the two footer labels apart */
+@media (max-width: 900px) {
+  .page-footer { padding: 1rem; gap: 1rem; }
+  .page-footer p { font-size: 12px; }
+}

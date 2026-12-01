@@ -270,6 +270,9 @@
     display: none !important;
   }
 
+  /* The numbered side rail squeezes the cards on phones */
+  .work-minimap { display: none; }
+
   .work-links-mobile {
     display: flex;
     align-items: center;

@@ -196,7 +196,7 @@ const slides = [
       <div className='slide-inner-content'>
         <h1>Frontend Design</h1>
         <p>
-          The look follows the studio's brand identity: Colby blue with a red secondary accent and Komu headings,
+          The look follows the studio's brand identity: Colby blue with a coral secondary accent and Komu headings,
           all set as CSS variables in one file so the palette can change site-wide in one place. The hero is a
           custom three.js shader: a fluid simulation pushed by rings that pulse outward like sound waves.
         </p>

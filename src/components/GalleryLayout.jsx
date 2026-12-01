@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import Lenis from '@studio-freight/lenis';
 import { Flip } from 'gsap/Flip';
@@ -40,6 +41,7 @@ function GalleryLayout({ title, paragraphs, slides, thumbs, order, theme = 'them
   const minimapRef = useRef(null);
   const layoutTextRef = useRef(null);
   const activeLayoutRef = useRef('layout-1-gallery');
+  const { state } = useLocation(); // { photo: thumb url } when opened from the home page DesignPeek
 
   useEffect(() => {
     document.body.classList.add('gallery-page', theme);
@@ -231,6 +233,13 @@ function GalleryLayout({ title, paragraphs, slides, thumbs, order, theme = 'them
     nav.addEventListener('click', handleNavClick);
     lenis.on('scroll', handleScroll);
 
+    // Opened from a DesignPeek photo: once the page curtain has lifted, open Detailed on that photo
+    const startIndex = thumbList.indexOf(state?.photo);
+    const openPhoto = startIndex >= 0 && gsap.delayedCall(1, () => {
+      scrollTargetIndex = startIndex;
+      switchLayout('layout-2-gallery');
+    });
+
     return () => {
       document.body.classList.remove('gallery-page', theme, 'gallery-can-scroll');
 
@@ -239,6 +248,7 @@ function GalleryLayout({ title, paragraphs, slides, thumbs, order, theme = 'them
 
       nav.removeEventListener('click', handleNavClick);
       canvas.destroy();
+      if (openPhoto) openPhoto.kill();
     };
   }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps -- grid is fixed per screen size
 

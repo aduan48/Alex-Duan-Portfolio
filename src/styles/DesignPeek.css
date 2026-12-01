@@ -49,6 +49,14 @@
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.8);
   margin: 0;
+  padding: 0 1rem; /* room at the sides when it wraps on phones */
+}
+
+/* Say "tap" on touch screens, "click" with a mouse */
+.design-peek-hint .hint-touch { display: none; }
+@media (hover: none) {
+  .design-peek-hint .hint-mouse { display: none; }
+  .design-peek-hint .hint-touch { display: inline; }
 }
 
 /* The canvas, behind the glass */

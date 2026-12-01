@@ -20,20 +20,18 @@ import ScrollToTop from './ScrollToTop';
 // navbar and footer colors (index.css, Navbar.css, About.css). The fluid canvas lives in Home.jsx.
 const PLAIN_PAGES = ['/about', '/projects'];
 
-function PlainPageClass() {
-  const { pathname } = useLocation();
-  const plain = PLAIN_PAGES.includes(pathname);
-  useEffect(() => {
-    document.body.classList.toggle('plain-page', plain);
-  }, [plain]);
-  return null;
+// Swapped once the old page has finished exiting (under the curtain), not on URL change,
+// so the leaving page keeps its background during the transition.
+function syncPlainPage() {
+  document.body.classList.toggle('plain-page', PLAIN_PAGES.includes(window.location.pathname));
 }
 
 function AnimatedRoutes() {
   const location = useLocation();
+  useEffect(() => { syncPlainPage(); }, []); // first load has no exit to wait for
 
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={syncPlainPage}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Home />} />
         <Route path="/home" element={<Navigate to="/" replace />} />
@@ -54,14 +52,8 @@ function AnimatedRoutes() {
 function App() {
   return (
     <div className="App">
-        <div className="orientation-blocker">
-        <h1>ALEX DUAN PORTFOLIO</h1>
-        <p>Please view this content on a horizontal screen.</p>
-      </div>
-
       <Router>
         <ScrollToTop />
-        <PlainPageClass />
         <Navbar />
         <AnimatedRoutes />
       </Router>

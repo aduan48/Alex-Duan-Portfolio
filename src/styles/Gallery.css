@@ -89,6 +89,13 @@ body.gallery-page nav .nav-item p {
   transition: opacity 0.2s ease;
 }
 
+/* Phones: shrink the four tabs so INFO stays on screen */
+@media (max-width: 900px) {
+  body.gallery-page nav { padding: 0 0.5em; }
+  body.gallery-page nav .nav-item { min-width: 0; }
+  body.gallery-page nav .nav-item p { margin: 0; padding-inline: 0; font-size: 13px; }
+}
+
 body.gallery-page nav .nav-item p::before,
 body.gallery-page nav .nav-item p::after {
   position: absolute;

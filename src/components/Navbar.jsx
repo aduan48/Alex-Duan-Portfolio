@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import '../styles/Navbar.css';
 import resume from '../assets/Alexander Duan Resume.pdf';
 
@@ -32,12 +32,17 @@ function Navbar() {
       </div>
       
       <div className='center' id={openLinks ? "open" : "close"}>
-        <Link to="/home"> HOME </Link>
+        <NavLink
+          to="/"
+          end
+          // Already on Home the URL doesn't change, so ScrollToTop won't fire; scroll here instead
+          onClick={() => { if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+        > HOME </NavLink>
         
         {/* CHANGED: Swapped <Link> to an <a> tag with the custom click handler */}
-        <Link to="/about"> ABOUT </Link>
+        <NavLink to="/about"> ABOUT </NavLink>
         
-        <Link to="/projects"> PROJECTS </Link>
+        <NavLink to="/projects"> PROJECTS </NavLink>
         <a href="#contact" onClick={handleContactClick}> CONTACT </a>
         <a href={resume} target="_blank" rel="noopener noreferrer"> RESUME </a>
       </div>
