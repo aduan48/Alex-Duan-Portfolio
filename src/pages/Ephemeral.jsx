@@ -4,6 +4,8 @@ import transition from '../transitionGallery';
 const slides = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, import: 'default' });
 // 640px copies for the Gallery / Info views, made from the same photos at build time (vite-imagetools)
 const thumbs = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, import: 'default', query: { w: 640 } });
+// 1080px copies for phones (only the Detailed view is shown there)
+const phoneSlides = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 const paragraphs = [
   "A visual exploration of distortion, memory, and digital impermanence. Moving past structural minimalism, this collection functions as an intentional dive into sensory-driven graphic design—focusing on how visual mediums can capture a visceral human emotion rather than relying on static, flat layouts.",
@@ -12,7 +14,7 @@ const paragraphs = [
 ];
 
 function Ephemeral() {
-  return <GalleryLayout title="EPHEMERAL" paragraphs={paragraphs} slides={slides} thumbs={thumbs} theme="theme-dark" />;
+  return <GalleryLayout title="EPHEMERAL" paragraphs={paragraphs} slides={slides} thumbs={thumbs} phoneSlides={phoneSlides} theme="theme-dark" />;
 }
 
 const EphemeralPage = transition(Ephemeral);

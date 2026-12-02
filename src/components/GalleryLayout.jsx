@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import gsap from 'gsap';
 import Lenis from '@studio-freight/lenis';
 import { Flip } from 'gsap/Flip';
@@ -25,7 +25,49 @@ CustomEase.create(
  * theme:          'theme-dark' or 'theme-light' (see Gallery.css)
  * canvasColors:   optional colors for the FluidCanvas background
  */
-function GalleryLayout({ title, paragraphs, slides, thumbs, order, theme = 'theme-dark', canvasColors }) {
+// Phones get only the Detailed view: a plain scrolling column, no canvas, Lenis or WebGL
+const isPhone = () => window.matchMedia('(max-width: 900px)').matches;
+
+function GalleryLayout(props) {
+  return isPhone() ? <PhoneGallery {...props} /> : <DesktopGallery {...props} />;
+}
+
+/**
+ * phoneSlides: optional smaller copies (e.g. w=1080) used instead of slides on phones.
+ */
+function PhoneGallery({ title, slides, phoneSlides, thumbs, order, theme = 'theme-dark' }) {
+  const slideList = toList(phoneSlides || slides, order);
+  const thumbList = toList(thumbs, order);
+  const listRef = useRef(null);
+  const { state } = useLocation();
+
+  useEffect(() => {
+    document.body.classList.add('gallery-page', 'gallery-can-scroll', 'gallery-phone-page', theme);
+    // Opened from a DesignPeek photo: jump to it
+    const target = listRef.current.children[thumbList.indexOf(state?.photo)];
+    target?.scrollIntoView({ block: 'center' });
+    return () => document.body.classList.remove('gallery-page', 'gallery-can-scroll', 'gallery-phone-page', theme);
+  }, [theme]); // eslint-disable-line react-hooks/exhaustive-deps -- runs once per page
+
+  return (
+    <div className="gallery-body gallery-phone">
+      <nav>
+        <div className="nav-item back-btn">
+          <Link to="/projects"><p>← MORE PROJECTS</p></Link>
+        </div>
+        <div className="nav-item"><p className="active">{title}</p></div>
+      </nav>
+      <div className="phone-slides" ref={listRef}>
+        {slideList.map((slide, index) => (
+          // first two load right away, the rest as they scroll near
+          <img src={slide} alt={`${title} ${index + 1}`} key={index} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function DesktopGallery({ title, paragraphs, slides, thumbs, order, theme = 'theme-dark', canvasColors }) {
   const slideList = toList(slides, order);
   const thumbList = toList(thumbs, order);
   const grid = gridSize(thumbList.length);

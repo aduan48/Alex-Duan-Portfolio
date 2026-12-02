@@ -4,6 +4,8 @@ import transition from '../transitionGallery';
 const slides = import.meta.glob('../colby_portfolio/*.webp', { eager: true, import: 'default' });
 // 640px copies for the Gallery / Info views, made from the same photos at build time (vite-imagetools)
 const thumbs = import.meta.glob('../colby_portfolio/*.webp', { eager: true, import: 'default', query: { w: 640 } });
+// 1080px copies for phones (only the Detailed view is shown there)
+const phoneSlides = import.meta.glob('../colby_portfolio/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 const lightTheme = {
   color1: '#ffffff',
@@ -19,7 +21,7 @@ const paragraphs = [
 ];
 
 function Colby() {
-  return <GalleryLayout title="Colby Soccer" paragraphs={paragraphs} slides={slides} thumbs={thumbs} theme="theme-light" canvasColors={lightTheme} />;
+  return <GalleryLayout title="Colby Soccer" paragraphs={paragraphs} slides={slides} thumbs={thumbs} phoneSlides={phoneSlides} theme="theme-light" canvasColors={lightTheme} />;
 }
 
 const ColbyPage = transition(Colby);

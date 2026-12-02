@@ -3,7 +3,14 @@
     .contact-us{
         margin: 0 15% !important;
     }
-} 
+}
+/* Phones: full width */
+@media(max-width: 900px){
+    .contact-us{
+        margin: 0 1rem !important;
+        padding: 2.5rem 1.25rem;
+    }
+}
 
 
 .end-block {

@@ -261,3 +261,28 @@ body.gallery-page.gallery-dragging { cursor: grabbing; }
   z-index: -10;
   pointer-events: none;
 }
+/* --- PHONE: Detailed view only (PhoneGallery in GalleryLayout.jsx) --- */
+body.gallery-phone-page.theme-dark { background: #1c1c1c; }
+body.gallery-phone-page.theme-light { background: #ececec; }
+
+/* Same side margin as the photos below; title is a label, not a tab, so no underline */
+body.gallery-phone-page nav { padding: 0 1rem; justify-content: space-between; }
+body.gallery-phone-page nav .nav-item { flex: none; }
+body.gallery-phone-page nav .nav-item p { font-size: 13px; padding-inline: 0; }
+body.gallery-phone-page nav .nav-item p.active { border-bottom: none; margin-top: 0; }
+
+.gallery-phone .phone-slides {
+  padding: calc(65px + 1.25rem) 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.gallery-phone .phone-slides img {
+  width: 100%;
+  height: auto;
+  display: block;
+  /* poster ratio, so lazy images hold their space before they load */
+  aspect-ratio: 8.5 / 11;
+  object-fit: contain;
+}

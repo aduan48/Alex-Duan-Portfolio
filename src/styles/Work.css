@@ -282,3 +282,10 @@
     margin-bottom: .5em;
   }
 }
+
+/* Phones: let the cards use the screen width */
+@media only screen and (max-width: 900px) {
+  .Work { padding: calc(65px + 2.5rem) 1rem 0; margin-bottom: 80px; }
+  .work-legend { gap: 1rem; margin-bottom: 2rem; }
+  .content { padding: 1.5rem 1.25rem; }
+}

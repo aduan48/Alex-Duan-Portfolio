@@ -597,3 +597,18 @@
 .Home .contact-us textarea:focus {
   outline-color: var(--accent);
 }
+
+/* Phones: full-width cards instead of a narrow column inside wide side padding */
+@media (max-width: 900px) {
+  .featured-section { padding: 0 1rem 3rem; }
+  .featured-section h2 { font-size: 1.5rem; margin-bottom: 2rem; }
+  .case-study { padding-top: 3em; margin-bottom: 2em; }
+  .case-study h2 { margin-bottom: 1.5rem; }
+  .case-study-step-content { padding: 1.5rem 1.25rem; margin-bottom: 1rem; }
+  .case-study-cta { margin-top: 1rem; padding: 0; }
+  .project-grid { grid-template-columns: 1fr; grid-auto-rows: auto; gap: 1rem; }
+  .project-card { min-height: 0; padding: 1.5rem 1.25rem; }
+  .project-card p { margin-bottom: 0.5rem; }
+  .contact-section { padding: 3rem 0; }
+  .Home .contact-us h2 { font-size: 1.5rem; }
+}

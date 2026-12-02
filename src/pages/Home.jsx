@@ -289,7 +289,8 @@ const handleMouseEnter = (video) => {
             muted
             loop
             playsInline
-            preload="auto"
+            // hover-only previews: phones never show them, so don't download them there
+            preload={window.matchMedia('(hover: hover)').matches ? 'auto' : 'none'}
             style={{ display: activeVideo === p.video ? 'block' : 'none' }}
           />
         ))}

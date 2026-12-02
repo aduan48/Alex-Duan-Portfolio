@@ -4,6 +4,8 @@ import transition from '../transitionGallery';
 const slides = import.meta.glob('../freelance_work/*.webp', { eager: true, import: 'default' });
 // 640px copies for the Gallery / Info views, made from the same photos at build time (vite-imagetools)
 const thumbs = import.meta.glob('../freelance_work/*.webp', { eager: true, import: 'default', query: { w: 640 } });
+// 1080px copies for phones (only the Detailed view is shown there)
+const phoneSlides = import.meta.glob('../freelance_work/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 // Display order (file names without .webp)
 const order = [
@@ -25,7 +27,7 @@ const paragraphs = [
 ];
 
 function Freelance() {
-  return <GalleryLayout title="FREELANCE" paragraphs={paragraphs} slides={slides} thumbs={thumbs} order={order} theme="theme-light" canvasColors={lightTheme} />;
+  return <GalleryLayout title="FREELANCE" paragraphs={paragraphs} slides={slides} thumbs={thumbs} phoneSlides={phoneSlides} order={order} theme="theme-light" canvasColors={lightTheme} />;
 }
 
 const FreelancePage = transition(Freelance);
