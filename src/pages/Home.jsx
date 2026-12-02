@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Link, useLocation } from 'react-router-dom';
 import transition from '../transitionGallery';
@@ -67,13 +67,14 @@ const handleMouseEnter = (video) => {
 
 
   useEffect(() => {
+    const hero = heroRef.current;
     gsap.fromTo(
-      heroRef.current,
+      hero,
       { y: '30px', opacity: 0 },
       { y: '0%', opacity: 1, duration: 1.2, ease: 'power4.out', delay: 0.2 }
     );
     return () => {
-      gsap.to(heroRef.current, { y: '-50%', opacity: 0, duration: 0.8, ease: 'power4.in' });
+      gsap.to(hero, { y: '-50%', opacity: 0, duration: 0.8, ease: 'power4.in' });
     };
   }, []);
 

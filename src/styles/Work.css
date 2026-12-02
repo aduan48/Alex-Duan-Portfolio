@@ -289,3 +289,29 @@
   .work-legend { gap: 1rem; margin-bottom: 2rem; }
   .content { padding: 1.5rem 1.25rem; }
 }
+
+/* Brand + web projects: the blue-to-plum gradient wherever the accent is a fill
+   (text that can't take a gradient keeps the solid blue from --brand-web) */
+.Work [data-type="brand-web"] {
+  --project-gradient: linear-gradient(90deg, var(--web), var(--design));
+}
+
+.work-legend [data-type="brand-web"]::before {
+  background: var(--project-gradient);
+}
+
+.project-block[data-type="brand-web"] .project-index,
+.minimap-node.active[data-type="brand-web"] .node-number {
+  background: var(--project-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gradient top border: transparent border over a gradient border-box layer */
+.project-block[data-type="brand-web"] .content {
+  border-top-color: transparent;
+  background:
+    linear-gradient(#ffffff, #ffffff) padding-box,
+    var(--project-gradient) border-box;
+}

@@ -1,12 +1,13 @@
-import React, { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/Work.css'
 import transition from '../transitionGallery';
+import studioBrandPdf from '../studio-colby/colby_studio_brand_package.pdf';
 
 const PROJECTS = [
   {
     title: "MORROW",
-    type: 'web', // 'web' = website (blue), 'design' = graphic design (plum-brown); see index.css
+    type: 'web', // 'web' = website (blue), 'design' = graphic design (plum-brown), 'brand-web' = both (gradient); see index.css
     view: "/projects/morrow",
     links: [
       { label: "SITE", href: "https://plsfixthisshit.work" },
@@ -16,13 +17,14 @@ const PROJECTS = [
   },
   {
     title: "THE STUDIO AT COLBY",
-    type: 'web',
+    type: 'brand-web',
     view: "/projects/studio-colby",
     links: [
       { label: "SITE", href: "https://thestudioatcolby.org/" },
       { label: "GITHUB", href: "https://github.com/aduan48/Colby-Studio" },
+      { label: "BRAND PDF", href: studioBrandPdf },
     ],
-    description: "A full-stack booking platform for Colby College's student-run recording studio. Students pick a day and an open slot with a student engineer and get a confirmation email, while managers see every booking in a shared Google Sheet and a password-protected admin dashboard. React and Vite on the front end, an Express and SQLite API on the back end with a UNIQUE constraint that makes double booking impossible, server-side password layers with timing-safe checks and rate limiting, and a one-command deploy to Nginx and PM2 on AWS Lightsail.",
+    description: "A full brand identity and website package for Colby College's student-run recording studio, designed and built end to end. The identity: a vinyl record sliced into a negative-space S, a navy and orange palette, Komu New C typography, and a full system of primary, monochrome and secondary logos, a repeating pattern and merch. The website carries that brand into a full-stack booking platform. Students pick a day and an open slot with a student engineer and get a confirmation email, while managers see every booking in a shared Google Sheet and a password-protected admin dashboard. React and Vite on the front end, an Express and SQLite API on the back end with a UNIQUE constraint that makes double booking impossible, server-side password layers with timing-safe checks and rate limiting, and a one-command deploy to Nginx and PM2 on AWS Lightsail.",
   },
   {
     title: "EAST COAST DRAGONS",
@@ -110,12 +112,13 @@ function Work() {
       });
     }, observerOptions);
 
-    projectRefs.current.forEach((ref) => {
+    const blocks = projectRefs.current;
+    blocks.forEach((ref) => {
       if (ref) observer.observe(ref);
     });
 
     return () => {
-      projectRefs.current.forEach((ref) => {
+      blocks.forEach((ref) => {
         if (ref) observer.unobserve(ref);
       });
     };
@@ -142,6 +145,7 @@ function Work() {
         <div className="minimap-labels">
             {PROJECTS.map((project, idx) => (
               <div key={project.title} className={`minimap-node ${activeProject === idx ? 'active' : ''}`}
+                  data-type={project.type}
                   style={{ '--project-accent': `var(--${project.type})` }}
                   onClick={() => scrollToBlock(idx)}>
                 <span className="node-number">{String(idx + 1).padStart(2, '0')}</span>
@@ -158,12 +162,14 @@ function Work() {
       <div className="work-legend">
         <span style={{ '--project-accent': 'var(--web)' }}>Websites</span>
         <span style={{ '--project-accent': 'var(--design)' }}>Graphic Design</span>
+        <span data-type="brand-web">Brand + Web</span>
       </div>
 
       {PROJECTS.map((project, idx) => (
         <div
           key={project.title}
           className="project-block"
+          data-type={project.type}
           style={{ '--project-accent': `var(--${project.type})` }}
           ref={(el) => (projectRefs.current[idx] = el)}
         >

@@ -6,6 +6,13 @@ import '../styles/StudioColby.css';
 import hero from '../studio-colby/hero_demo.mp4';
 import booking from '../studio-colby/booking_demo.mp4';
 import admin from '../studio-colby/admin_demo.mp4';
+import brandPdf from '../studio-colby/colby_studio_brand_package.pdf';
+import brandCover from '../studio-colby/brand/page-1.jpg';
+import brandSymbols from '../studio-colby/brand/page-2.jpg';
+import brandConcepts from '../studio-colby/brand/page-3.jpg';
+import brandConcept from '../studio-colby/brand/page-4.jpg';
+import brandFinal from '../studio-colby/brand/page-5.jpg';
+import brandSystem from '../studio-colby/brand/page-6.jpg';
 
 const LIVE_URL = 'https://thestudioatcolby.org/';
 
@@ -71,7 +78,25 @@ function ArchDiagram() {
   );
 }
 
-// Story: what it is → the site → the architecture → booking (video) → booking design choices →
+function BrandPages({ pages }) {
+  return (
+    <div className='brand-pages'>
+      {pages.map(([src, alt]) => (
+        <a key={src} href={brandPdf} target='_blank' rel='noopener noreferrer'>
+          <img src={src} alt={alt} loading='lazy' />
+        </a>
+      ))}
+    </div>
+  );
+}
+
+const DownloadBrand = () => (
+  <a className='brand-download' href={brandPdf} download='Studio-at-Colby-Brand-Package.pdf'>
+    DOWNLOAD THE BRAND PACKAGE (PDF)
+  </a>
+);
+
+// Story: what it is → brand identity (research, concepts, final system) → the site → the architecture → booking (video) → booking design choices →
 // security → admin (video) → frontend design → deployment → what's next
 const slides = [
   {
@@ -79,13 +104,53 @@ const slides = [
     content: (
       <div className='slide-inner-content'>
         <h1>The Studio at Colby</h1>
+        <p><strong>SCOPE: </strong>Full brand identity + full-stack website, designed and built end to end by one person.</p>
+        <p><strong>BRAND: </strong>Logo system (primary, monochrome, secondary marks) | Color palette | Typography | Pattern | Merch mockups</p>
         <p><strong>STACK: </strong>React 19 | Vite | Node | Express | SQLite | three.js | Gmail SMTP | Google Sheets | AWS Lightsail | Nginx | PM2</p>
-        <p><strong>PROBLEM: </strong>Colby's student-run recording studio handled session bookings by hand, which made availability hard to see and the space easy to double-book.</p>
-        <p><strong>SOLUTION: </strong>A full-stack booking platform: students pick a day and an open slot with a student engineer, get a confirmation email, and managers see every booking in the Google Sheet they already use and on a password-protected admin page.</p>
-        <p>I designed and built it end to end, from the requirements with the studio team to the server it runs on.</p>
+        <p><strong>PROBLEM: </strong>Colby's student-run recording studio had no visual identity and handled session bookings by hand, which made availability hard to see and the space easy to double-book.</p>
+        <p><strong>SOLUTION: </strong>A brand that feels both creative and technically credible, carried straight into a booking platform: students pick a day and an open slot with a student engineer, get a confirmation email, and managers see every booking in the Google Sheet they already use and on a password-protected admin page.</p>
         <div className='slide-footer'>
-          <p><strong>SCROLL TO SEE THE SITE</strong></p>
+          <p><strong>SCROLL FOR THE BRAND IDENTITY</strong></p>
         </div>
+      </div>
+    ),
+  },
+  {
+    id: 'studio-brand-1',
+    content: (
+      <div className='slide-inner-content'>
+        <h1>Brand Identity: Research</h1>
+        <p>
+          The identity had to balance the creative energy of a student team with the precision of a professional
+          studio. I started inside the room itself, pulling symbols from what's there: the grid of acoustic
+          diffusers on the back wall, vinyl records, the record button every DAW shares, and Middle C, a nod to
+          both music theory and the C in Colby. Those became seven logo concepts the studio team voted on.
+        </p>
+        <BrandPages pages={[
+          [brandCover, 'Brand package cover: the Studio at Colby S mark on navy and orange'],
+          [brandSymbols, 'Research page: four source symbols, acoustic shelving, vinyl, record button and Middle C'],
+          [brandConcepts, 'Seven initial circular logo concepts and the Komu New C typeface'],
+        ]} />
+      </div>
+    ),
+  },
+  {
+    id: 'studio-brand-2',
+    content: (
+      <div className='slide-inner-content'>
+        <h1>Brand Identity: The System</h1>
+        <p>
+          The final mark is a vinyl record sliced open to reveal a negative-space S, mirroring how a track is cut
+          into stems and rebuilt. The spindle hole doubles as a record button, and the type wraps the mark like a
+          record label. Navy <strong>#2e388e</strong> ties it to Colby and signals reliability; orange <strong>#ef4136</strong> brings
+          the student energy, and Komu New C's straight edges set off the round mark.
+        </p>
+        <BrandPages pages={[
+          [brandConcept, 'Logo concept page: rationale for the split-vinyl S mark and the navy and orange palette'],
+          [brandFinal, 'Final primary and monochrome logos'],
+          [brandSystem, 'Secondary logos, the S pattern and an orange cap mockup'],
+        ]} />
+        <DownloadBrand />
       </div>
     ),
   },
@@ -196,8 +261,8 @@ const slides = [
       <div className='slide-inner-content'>
         <h1>Frontend Design</h1>
         <p>
-          The look follows the studio's brand identity: Colby blue with a coral secondary accent and Komu headings,
-          all set as CSS variables in one file so the palette can change site-wide in one place. The hero is a
+          The site is the brand identity I designed, translated to the web: the navy and orange palette and Komu
+          headings live as CSS variables in one file, so the whole palette can change site-wide in one place. The hero is a
           custom three.js shader: a fluid simulation pushed by rings that pulse outward like sound waves.
         </p>
         <p>

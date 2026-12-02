@@ -58,3 +58,44 @@
   stroke: #000000;
   stroke-width: 4px;
 }
+
+/* Brand identity slides: pages from the brand package PDF */
+.studio-body .brand-pages {
+  display: flex;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.studio-body .brand-pages a {
+  flex: 1;
+  min-width: 0;
+}
+
+.studio-body .brand-pages img {
+  display: block;
+  width: 100%;
+  max-height: 40vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.studio-body .brand-download {
+  display: inline-block;
+  padding: 0.7rem 1.2rem;
+  border: 1.5px solid #75a6f6;
+  border-radius: 999px;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.studio-body .brand-download:hover,
+.studio-body .brand-download:focus-visible {
+  background: #75a6f6;
+  color: #000000;
+}
+
+@media (max-width: 900px) {
+  .studio-body .brand-pages { gap: 0.5rem; }
+  .studio-body .brand-pages img { max-height: 30vh; }
+}

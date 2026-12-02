@@ -1,7 +1,4 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
 import Footer from '../components/Footer';
-import { useLocation } from 'react-router-dom'; // FIX: Imported useLocation hook
 import transition from '../transitionGallery'
 import '../styles/About.css';
 import resume from '../assets/Alexander Duan Resume.pdf';

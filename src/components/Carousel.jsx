@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import carousel1 from '../colby_portfolio/slide-1.webp'
 import carousel2 from '../ephemeral_portfolio/slide-1.webp'
 import carousel3 from '../colby_portfolio/slide-8.webp'
@@ -21,8 +21,8 @@ function Carousel() {
 
   // This runs the moment the user lands on the page, forcing a clean start
   useEffect(() => {
-    setIsMounted(true);
-    return () => setIsMounted(false); // Cleans up when they leave
+    const frame = requestAnimationFrame(() => setIsMounted(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (

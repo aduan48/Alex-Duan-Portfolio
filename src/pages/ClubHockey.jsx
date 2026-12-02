@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react'; // Fixed: Included missing react hook imports
+import { useState, useEffect, useLayoutEffect, useRef } from 'react'; // Fixed: Included missing react hook imports
 import gsap from 'gsap';
 import '../styles/ClubHockey.css';
 import FluidCanvas from '../components/FluidCanvasBW';
@@ -253,25 +253,25 @@ function ClubHockey() {
     }
   }, [visibleDeck]);
 
-  const handleSlideChange = (direction) => {
-    if (isSliderAnimating.current) return;
-    isSliderAnimating.current = true;
-
-    if (direction === 'down') {
-      const nextSlideIndex = (visibleDeck[visibleDeck.length - 1].slideIndex + 1) % slideData.length;
-      const newKeyId = keyCounter.current++;
-      actionRef.current = { type: 'down' };
-      setVisibleDeck((prev) => [...prev, { keyId: newKeyId, slideIndex: nextSlideIndex }]);
-    } else {
-      const prevSlideIndex = (visibleDeck[0].slideIndex - 1 + slideData.length) % slideData.length;
-      const newKeyId = keyCounter.current++;
-      actionRef.current = { type: 'up' };
-      setVisibleDeck((prev) => [{ keyId: newKeyId, slideIndex: prevSlideIndex }, ...prev]);
-    }
-  };
-
   // Event Listeners for Touch and Mousewheel Tracking
   useEffect(() => {
+    const handleSlideChange = (direction) => {
+      if (isSliderAnimating.current) return;
+      isSliderAnimating.current = true;
+
+      if (direction === 'down') {
+        const nextSlideIndex = (visibleDeck[visibleDeck.length - 1].slideIndex + 1) % slideData.length;
+        const newKeyId = keyCounter.current++;
+        actionRef.current = { type: 'down' };
+        setVisibleDeck((prev) => [...prev, { keyId: newKeyId, slideIndex: nextSlideIndex }]);
+      } else {
+        const prevSlideIndex = (visibleDeck[0].slideIndex - 1 + slideData.length) % slideData.length;
+        const newKeyId = keyCounter.current++;
+        actionRef.current = { type: 'up' };
+        setVisibleDeck((prev) => [{ keyId: newKeyId, slideIndex: prevSlideIndex }, ...prev]);
+      }
+    };
+
     const handleWheel = (e) => {
       e.preventDefault();
       if (isSliderAnimating.current || isWheelActive.current) return;
@@ -327,7 +327,7 @@ function ClubHockey() {
       wrapper.removeEventListener('touchstart', handleTouchStart);
       wrapper.removeEventListener('touchend', handleTouchEnd);
     };
-  }, [visibleDeck]);
+  }, [visibleDeck, slideData.length]);
 
   return (
     <div className="club-hockey-body" ref={containerRef}>

@@ -13,6 +13,10 @@ export default defineConfig([
       reactHooks.configs.flat.recommended,
       reactRefresh.configs.vite,
     ],
+    rules: {
+      // every page exports transition(Page), the page-transition HOC
+      'react-refresh/only-export-components': ['error', { allowConstantExport: true, extraHOCs: ['transition'] }],
+    },
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },

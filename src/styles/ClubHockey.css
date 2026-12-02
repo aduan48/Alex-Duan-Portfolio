@@ -167,7 +167,8 @@
   top: 50%;
   left: 50%;
   width: 90%;
-  height: 100%;
+  height: calc(100% - 10rem); /* clear the fixed nav and footer labels on short screens */
+  object-fit: contain;
   transform: translate(-50%, -50%);
   z-index: -1;
 }
@@ -334,4 +335,23 @@
 @media (max-width: 900px) {
   .page-footer { padding: 1rem; gap: 1rem; }
   .page-footer p { font-size: 12px; }
+}
+
+/* Short, wide screens (small laptops, phones on their side): the per-slide margin-top
+   percentages are relative to WIDTH, so they push content off the bottom. Pin the top gap
+   to the nav height and shrink type so every slide fits. !important beats the #slide-N rules. */
+@media (max-height: 760px) and (orientation: landscape) {
+  .Slides .slide-inner-content:not(.live-demo-slide) {
+    margin-top: 4.5rem !important;
+  }
+  .Slides h1 {
+    font-size: clamp(24px, 6vh, 44px);
+    margin: 0 0 0.4rem;
+  }
+  .Slides p {
+    font-size: clamp(12px, 2.1vh, 15px);
+  }
+  .slide-inner-content p + p {
+    margin-top: 0.5rem;
+  }
 }

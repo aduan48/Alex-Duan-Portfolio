@@ -120,6 +120,7 @@ code {
   /* Project-type colors: each one always means the same kind of work */
   --web: #0133ff;        /* websites (electric blue) */
   --design: #6e3466;     /* graphic design (the gradient's plum-brown) */
+  --brand-web: var(--web); /* brand + website: solid fallback for text; gradient set in Work.css */
   --tint: #f3f6ff;       /* cool off-white background */
   --line: #e1e7f5;
 }
