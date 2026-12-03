@@ -29,7 +29,7 @@ const projects = [
     tag: 'Digital Brand',
     title: "Colby Men's Soccer",
     desc: 'Architected a high-energy digital brand presence and interactive frontend to engage fans, recruit athletes, and keep parents updated.',
-    tech: ['UI/UX Design', 'Frontend Development', 'Media Strategy'],
+    tech: ['UI/UX Design', 'Front-End Development', 'Media Strategy'],
     video: soccerPreview,
   },
   {
@@ -143,7 +143,7 @@ const handleMouseEnter = (video) => {
         <div className='hero-content'>
           <img className='hero-photo' src={heroPhoto} alt='Portrait of Alex Duan' />
           <h1>ALEX DUAN</h1>
-          <p className='hero-tagline'>Graphic Design · Website Design & Development</p>
+          <p className='hero-tagline'>Front-End Engineering · Web Development · Graphic Design</p>
           <div className='hero-actions'>
             <a href='#featured-work' className='hero-link' onClick={scrollToFeatured}>
               View Featured Projects <span aria-hidden='true'>→</span>
