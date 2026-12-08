@@ -5,8 +5,8 @@ export function GalleryNav({ navRef }) {
   return (
     <nav ref={navRef}>
       <div className="nav-item back-btn">
-        <Link to="/projects">
-          <p>MORE PROJECTS</p>
+        <Link to="/design">
+          <p>← GRAPHIC DESIGN</p>
         </Link>
       </div>
 

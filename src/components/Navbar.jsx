@@ -1,32 +1,20 @@
 import { useState } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import '../styles/Navbar.css';
 import resume from '../assets/Alexander Duan Resume.pdf';
 
 function Navbar() {
   const [openLinks, setOpenLinks] = useState(true);
   const location = useLocation();
-  const navigate = useNavigate();
-  const isHidden = location.pathname === '/projects/ephemeral' || location.pathname === '/projects/colby' || location.pathname === '/projects/club-hockey' || location.pathname === '/projects/dragons' || location.pathname === '/projects/freelance' || location.pathname === '/projects/morrow' || location.pathname === '/projects/studio-colby';
+  // Project pages have their own top bar
+  const isHidden = /^\/(coding|design)\/./.test(location.pathname);
 
   const toggleNavbar = () => {
     setOpenLinks(!openLinks);
   };
 
-  // --- SCROLL TO CONTACT LOGIC ---
-  const handleContactClick = (e) => {
-    e.preventDefault(); 
-
-    if (location.pathname === '/home' || location.pathname === '/') {
-      const contactSection = document.getElementById('contact-section');
-      contactSection?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      navigate('/', { state: { scrollToContact: true } });
-    }
-  };
-
   return (
-    <div className={`navbar ${!openLinks ? 'menu-closed' : ''} ${isHidden ? 'hidden-nav' : ''}`}>
+    <div className={`navbar ${!openLinks ? 'menu-closed' : ''} ${isHidden ? 'hidden-nav' : ''} ${location.pathname === '/' ? 'nav-bottom' : ''}`}>
       <div className='leftSide'> 
         <Link to="/home"> PORTFOLIO </Link>
       </div>
@@ -39,11 +27,11 @@ function Navbar() {
           onClick={() => { if (location.pathname === '/') window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         > HOME </NavLink>
         
-        {/* CHANGED: Swapped <Link> to an <a> tag with the custom click handler */}
         <NavLink to="/about"> ABOUT </NavLink>
         
-        <NavLink to="/projects"> PROJECTS </NavLink>
-        <a href="#contact" onClick={handleContactClick}> CONTACT </a>
+        <NavLink to="/coding"> CODING </NavLink>
+        <NavLink to="/design"> GRAPHIC DESIGN </NavLink>
+        <a href="mailto:ajduan29@colby.edu"> CONTACT </a>
         <a href={resume} target="_blank" rel="noopener noreferrer"> RESUME </a>
       </div>
       

@@ -14,7 +14,7 @@ const paragraphs = [
 ];
 
 function Ephemeral() {
-  return <GalleryLayout title="EPHEMERAL" paragraphs={paragraphs} slides={slides} thumbs={thumbs} phoneSlides={phoneSlides} theme="theme-dark" />;
+  return <GalleryLayout title="EPHEMERAL" paragraphs={paragraphs} slides={slides} thumbs={thumbs} phoneSlides={phoneSlides} />;
 }
 
 const EphemeralPage = transition(Ephemeral);

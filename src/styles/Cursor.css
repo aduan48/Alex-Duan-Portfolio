@@ -1,0 +1,61 @@
+/* Custom cursor (components/Cursor.jsx). Only switched on (html.has-custom-cursor) with a mouse. */
+.cursor-dot,
+.cursor-ring {
+  display: none;
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor .cursor-dot,
+html.has-custom-cursor .cursor-ring {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000; /* above everything, including the page curtain */
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #ffffff;
+  mix-blend-mode: difference; /* stays visible over white images too */
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1), height 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    margin 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease, border-color 0.3s ease,
+    scale 0.2s ease, opacity 0.3s ease;
+}
+
+/* Over something clickable: bigger, light blue */
+.cursor-ring.is-hover {
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-color: #66d1fe;
+  background: rgba(102, 209, 254, 0.1);
+}
+
+/* Pressed */
+.cursor-ring.is-down {
+  scale: 0.82;
+}
+
+/* Out of the window or over an embedded page */
+html.cursor-hidden .cursor-dot,
+html.cursor-hidden .cursor-ring {
+  opacity: 0;
+}

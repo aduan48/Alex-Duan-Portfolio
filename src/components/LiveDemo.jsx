@@ -35,7 +35,7 @@ export default function LiveDemo({ url, blurb, accent = '#1688ff' }) {
         Launch live site →
       </button>
       <p className='live-demo-note'>
-        It runs right inside this slide. Use MORE PROJECTS at the top to leave, or open it in a new tab with LIVE SITE.
+        It runs right inside this slide. Use ← CODING at the top to leave, or open it in a new tab with LIVE SITE.
       </p>
     </div>
   );

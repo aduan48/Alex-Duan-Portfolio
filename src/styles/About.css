@@ -1,240 +1,170 @@
-/* About page: light, Swiss-style layout matching the home page.
-   Colors come from the shared palette in index.css. Cards use navy edges, keeping
-   blue/plum-brown for their meaning (website / graphic design). */
-
+/* About page (pages/About.jsx): black, one screen. Left: the hero's ribbons behind the photo
+   and contact details. Right: the bio. The top bar comes from Design.css (.design-bar). */
 .About {
-  padding: calc(65px + 5rem) 0 8rem; /* clears the fixed navbar */
-  position: relative;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  color: var(--ink);
+  overflow: hidden; /* the ribbons spill right, but never past the screen edge */
+  background: #000000;
+  color: #ffffff;
+  text-align: left;
 }
 
-.about-content {
-  width: 100%;
-  max-width: 1500px;
-  padding-left: 15%;
-  padding-right: 15%;
-  box-sizing: border-box;
+.about-grid {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+/* Left half: photo and contact centered, with the ribbons flowing behind them */
+.about-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 90px 2rem calc(65px + 40px); /* clears the top bar and the bottom navbar */
+  animation: about-rise 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.about-ribbons {
+  position: absolute;
+  top: 0;
+  left: -100%; /* three times the column's width, centered on it, so the fan can spread out to the right */
+  width: 300%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* The bio sits above the ribbons where they spill under it */
+.about-main {
+  position: relative;
   z-index: 1;
 }
 
-.contact-content {
-  margin-top: 5rem;
+/* Photo and contact stay in front of the ribbons */
+.about-photo,
+.about-contact {
+  position: relative;
+  z-index: 1;
 }
 
-/* Big flush-left heading sitting on a hairline rule, like the home hero */
-.About h1 {
-  color: var(--ink);
-  font-size: clamp(2.75rem, 6vw, 5rem);
-  line-height: 0.85;
-  letter-spacing: -0.04em;
-  text-align: left;
-  margin: 0 0 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
+.about-photo {
+  display: block;
+  width: 200px;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+  border-radius: 4px;
 }
 
-.contact-content h1 {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
+.about-contact {
+  width: 200px;
+  box-sizing: border-box;
+  margin: 1.25rem 0 0;
+  padding: 1.25rem;
+  border-radius: 4px;
+  /* dark frosted card, so the details stay readable over the bright ribbons */
+  background: rgba(0, 0, 0, 0.6);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
-.About p {
-  font-size: 1.05rem;
-  line-height: 1.7;
-  color: var(--body);
-  margin: 0 0 1.25rem;
-  text-align: left; /* flush left, ragged right reads cleaner than justified */
+/* Plain stacked lines: a quiet label over each link */
+.about-contact > div + div {
+  margin-top: 1.25rem;
 }
 
-.About p:last-child {
-  margin-bottom: 0;
+.about-contact dt {
+  margin-bottom: 0.3rem;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.About strong {
-  color: var(--ink);
+.about-contact dd {
+  margin: 0;
+  min-width: 0;
 }
 
-/* Cards: white panels with a hairline border and a colored top edge */
-.info {
-  padding: 2.5rem;
-  border-radius: 20px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-top: 3px solid var(--ink);
-  box-shadow: 0 1px 2px rgba(10, 26, 74, 0.04);
+.about-contact a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.gradient-canvas {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: -1;
+.about-contact a:hover {
+  background-size: 100% 1px; /* underline draws in from the left */
 }
 
-/* --- CONTACT SECTION STYLING --- */
-
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 2rem;
-}
-
-.contact-item {
+.about-main {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
+  justify-content: center;
+  padding: 90px 60px calc(65px + 40px) clamp(2rem, 6vw, 6rem);
 }
 
-.contact-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  color: var(--muted);
-  text-transform: uppercase;
+.about-main p {
+  max-width: 56ch;
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.55);
+  animation: about-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-/* Links underlined by a hairline that turns electric blue on hover, like the hero links */
-.contact-link {
-  color: var(--ink);
+.about-main p:nth-child(2) { animation-delay: 0.45s; }
+.about-main p:nth-child(n + 3) { animation-delay: 0.55s; }
+
+/* Project names in the bio: link to each project page; the underline draws in on hover */
+.about-main a {
+  color: #ffffff;
+  font-weight: 500;
   text-decoration: none;
-  font-size: 1.15rem;
-  font-weight: 600;
-  padding-bottom: 3px;
-  border-bottom: 1px solid var(--line);
-  transition: color 0.2s ease, border-color 0.2s ease;
+  background: linear-gradient(#66d1fe, #66d1fe) 0 100% / 0 1px no-repeat;
+  transition: color 0.3s ease, background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.contact-link:hover {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
+.about-main a:hover {
+  color: #66d1fe;
+  background-size: 100% 1px;
 }
 
-/* Footer on this page: the same navy band that ends the home page */
-body.plain-page .footer {
-  background: #0a1a4a;
-  color: rgba(255, 255, 255, 0.6);
-  border: none;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
+/* Lead line: the big statement at the top of the story */
+.about-main .about-lead {
+  max-width: none;
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.6rem, 2.6vw, 2.5rem);
+  line-height: 1.15;
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  animation-delay: 0.2s;
 }
 
-/* Heading + circular headshot share the hairline rule */
-.about-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--line);
+.about-lead em {
+  font-style: normal;
+  color: #66d1fe;
 }
 
-.about-header h1 {
-  margin: 0;
-  padding: 0;
-  border: none;
+@keyframes about-rise {
+  from { opacity: 0; transform: translateY(24px); }
 }
 
-.headshot {
-  width: clamp(96px, 14vw, 180px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: 50% 0; /* face sits in the top third of the portrait */
-  border: 3px solid var(--ink);
-  flex-shrink: 0;
+/* Phones: one column, photo and contact above the story */
+@media (max-width: 900px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-side { padding: 80px 1.5rem 2rem; }
+  .about-photo,
+  .about-contact { width: 160px; }
+  .about-main { padding: 1rem 1.5rem calc(65px + 3rem); }
+  .about-main .about-lead { margin-bottom: 2rem; }
 }
 
-/* Phones: stack the photo above the heading */
-@media (max-width: 600px) {
-  .about-header {
-    flex-direction: column-reverse;
-    align-items: flex-start;
-  }
-}
-
-.headshot-spacer {
-  display: none;
-}
-
-/* Desktop: the headshot pokes above the heading and bites a circle out of the rule and
-   the card, with the text wrapping around it. The vars mirror the h1 sizes above. */
-@media (min-width: 900px) {
-  .about-text {
-    position: relative;
-    --d: clamp(220px, 22vw, 300px);                         /* photo diameter */
-    --gap: 14px;                                            /* empty ring around the photo */
-    --r: 2.5rem;                                            /* photo's right edge inset from the card */
-    --cy: -1rem;                                            /* photo center, relative to the card's top edge */
-    --head: calc(clamp(2.75rem, 6vw, 5rem) * 0.85 + 2.75rem + 1px); /* h1 line + padding + rule + margin */
-  }
-
-  /* --hole is set per element so var(--hole-y) resolves against that element's own value */
-  .about-header h1,
-  .about-text .info {
-    --hole: radial-gradient(circle at calc(100% - var(--r) - var(--d) / 2) var(--hole-y),
-              transparent calc(var(--d) / 2 + var(--gap)), #000 calc(var(--d) / 2 + var(--gap) + 1px));
-  }
-
-  /* Rule moves onto the h1 so masking it doesn't also hide the photo */
-  .about-header {
-    display: block;
-    padding: 0;
-    border: none;
-  }
-
-  .about-header h1 {
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--line);
-    --hole-y: calc(var(--head) + var(--cy));
-    -webkit-mask: var(--hole);
-    mask: var(--hole);
-  }
-
-  .about-text .info {
-    --hole-y: var(--cy);
-    -webkit-mask: var(--hole);
-    mask: var(--hole);
-  }
-
-  .headshot {
-    position: absolute;
-    z-index: 2;
-    width: var(--d);
-    right: var(--r);
-    top: calc(var(--head) + var(--cy) - var(--d) / 2);
-  }
-
-  /* Invisible float shaped like the hole, so paragraphs wrap around the photo */
-  .headshot-spacer {
-    display: block;
-    float: right;
-    margin: -2.5rem -2.5rem 0 0; /* reach into the card's padding to its top-right corner */
-    width: calc(var(--r) + var(--d) + var(--gap));
-    height: calc(var(--cy) + var(--d) / 2 + var(--gap));
-    shape-outside: circle(calc(var(--d) / 2 + var(--gap)) at calc(100% - var(--r) - var(--d) / 2) var(--cy)) border-box;
-  }
-}
-
-/* Desktop: outline the bite so the card's top edge curves around the photo.
-   Clipped to start at the card's top, so it only draws the part inside the card. */
-@media (min-width: 900px) {
-  .about-text::after {
-    content: '';
-    position: absolute;
-    pointer-events: none;
-    box-sizing: border-box;
-    width: calc(var(--d) + 2 * var(--gap));
-    aspect-ratio: 1;
-    right: calc(var(--r) - var(--gap));
-    top: calc(var(--head) + var(--cy) - var(--d) / 2 - var(--gap));
-    border: 3px solid var(--ink); /* matches the card's top edge */
-    border-radius: 50%;
-    clip-path: inset(calc(var(--d) / 2 + var(--gap) - var(--cy)) 0 0 0);
-  }
+@media (prefers-reduced-motion: reduce) {
+  .about-side,
+  .about-main p { animation: none; }
 }

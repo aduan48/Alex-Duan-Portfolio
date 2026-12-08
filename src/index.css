@@ -125,7 +125,4 @@ code {
   --line: #e1e7f5;
 }
 
-/* Pages without the fluid canvas (body class set in App.jsx) */
-body.plain-page {
-  background-color: #f3f6ff;
-}
+

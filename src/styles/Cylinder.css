@@ -1,0 +1,229 @@
+/* Project cylinder (components/Cylinder.jsx): Graphic Design and Coding pages */
+.cyl-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 50% 43%; /* camera level with the ring, so moving it up keeps the same angle */
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  animation: cyl-in 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cyl-stage:active { cursor: grabbing; }
+
+/* Soft blue glow under the ring, in the site's gradient colors */
+.cyl-stage::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 71%;
+  width: 80vw;
+  height: 30vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(1, 51, 255, 0.35), rgba(102, 209, 254, 0.08) 60%, transparent);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.cyl-ring {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cyl-cell,
+.cyl-label {
+  position: absolute;
+  left: calc(var(--cw) / -2);
+  top: 0;
+}
+
+/* Labels only read from the front; photos stay visible all the way round, so the far
+   side shows through the ring (darkened by --shade) like the inside of a cup */
+.cyl-label {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cyl-cell {
+  width: var(--cw);
+  height: var(--ch);
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  overflow: hidden;
+  background: #0a0f1f;
+  cursor: pointer;
+  transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.cyl-cell img,
+.cyl-cell video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Darkens as the photo turns away (--shade set every frame) */
+.cyl-cell::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+
+/* Hovering a project: its section stays bright, the rest falls back */
+.cyl-stage.has-hover .cyl-cell { opacity: 0.18; filter: grayscale(1); }
+.cyl-stage.has-hover .cyl-cell.is-active { opacity: 1; filter: none; }
+.cyl-cell.is-active img,
+.cyl-cell.is-active video { transform: scale(1.06); }
+
+.cyl-label {
+  width: 320px; /* centered on its column (translate would act outside the 3D rotation) */
+  left: -160px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 0.4s ease;
+}
+
+.cyl-label span { color: #66d1fe; margin-right: 0.6em; }
+.cyl-label.is-active { color: #ffffff; }
+
+/* Project blurb, bottom left */
+.cyl-caption {
+  position: absolute;
+  left: 60px;
+  bottom: calc(65px + 40px); /* clears the bottom navbar */
+  width: min(420px, calc(100vw - 3rem));
+  pointer-events: none;
+  text-align: left;
+  color: #ffffff;
+}
+
+.cyl-caption-inner > * {
+  animation: cyl-rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.cyl-caption-inner > :nth-child(2) { animation-delay: 0.05s; }
+.cyl-caption-inner > :nth-child(3) { animation-delay: 0.1s; }
+.cyl-caption-inner > :nth-child(4) { animation-delay: 0.15s; }
+.cyl-caption-inner > :nth-child(5) { animation-delay: 0.2s; }
+
+.cyl-caption-index {
+  display: flex;
+  gap: 1rem;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: #66d1fe;
+}
+
+.cyl-caption-index em {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.cyl-caption h2 {
+  margin: 0.6rem 0 0.8rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  line-height: 0.9;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.cyl-caption p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Outside links: the only clickable part of the caption */
+.cyl-caption-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+  pointer-events: auto;
+}
+
+.cyl-caption-links a {
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.cyl-caption-links a:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+.cyl-caption-cta {
+  display: inline-block;
+  pointer-events: auto; /* the caption itself lets clicks through to the ring; this link takes them */
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 3px;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.cyl-caption-cta:hover {
+  color: #66d1fe;
+  border-bottom-color: #66d1fe;
+}
+.cyl-hint {
+  position: absolute;
+  right: 40px;
+  bottom: calc(65px + 40px);
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+@keyframes cyl-in {
+  from { opacity: 0; filter: blur(14px); transform: scale(0.92); }
+}
+
+@keyframes cyl-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (max-width: 900px) {
+  .cyl-caption { left: 1.5rem; bottom: calc(65px + 1.5rem); }
+  .cyl-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cyl-stage,
+  .cyl-caption-inner > * { animation: none; }
+}

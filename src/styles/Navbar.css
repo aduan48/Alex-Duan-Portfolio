@@ -5,11 +5,11 @@
   flex-direction: row;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   
-  /* Apple Glassmorphism */   
-  background: rgba(219, 219, 219, 0.4);            
-  backdrop-filter: blur(20px) saturate(120%);                
-  -webkit-backdrop-filter: blur(20px) saturate(120%); 
-  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  /* Minimal bar along the bottom of every page: dark frosted glass, hairline on top */
+  background: rgba(5, 8, 20, 0.55);
+  backdrop-filter: blur(20px) saturate(120%);
+  -webkit-backdrop-filter: blur(20px) saturate(120%);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
 
     backface-visibility: hidden;
   will-change: transform, opacity;
@@ -21,7 +21,7 @@
 
   
   position: fixed;
-  top: 0;
+  bottom: 0;
   left: 0;
   right: 0;
   z-index: 1000;
@@ -29,7 +29,7 @@
 }
 
 .navbar.menu-closed {
-  border-bottom-color: transparent;
+  border-top-color: transparent;
 }
 
 .navbar .leftSide {
@@ -98,10 +98,11 @@
   color: white; 
   text-decoration: none;
   margin: 0 20px;
-  font-size: 15px; 
-  font-weight: 700; 
+  font-size: 13px;
+  font-weight: 500;
   position: relative;
   display: inline-block;
+  white-space: nowrap; /* "GRAPHIC DESIGN" stays on one line */
   transition: opacity 0.2s ease;
 }
 
@@ -127,9 +128,9 @@
   border: none;
   cursor: pointer;
   font-family: inherit;
-  font-size: 15px; 
-  font-weight: 700;
-  color: white; 
+  font-size: 13px;
+  font-weight: 500;
+  color: white;
   padding: 0;
   margin-left: 25px;
   white-space: nowrap; 
@@ -158,16 +159,26 @@
 
 }
 
-/* Light navbar: frosted white with navy text. Used past the home hero (nav-on-light, set
-   in Home.jsx) and on pages without the fluid canvas (plain-page, set in App.jsx). */
-body.nav-on-light .navbar,
-body.plain-page .navbar {
-  background: rgba(255, 255, 255, 0.7);
+/* Home: no glass, the bar sits right on the hero (class set in Navbar.jsx) */
+.navbar.nav-bottom {
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-body.nav-on-light .navbar a,
-body.nav-on-light .navbar .toggle-btn,
-body.plain-page .navbar a,
-body.plain-page .navbar .toggle-btn {
-  color: #0a1a4a;
+@media (min-width: 901px) {
+  .navbar a,
+  .navbar .toggle-btn { letter-spacing: 0.08em; }
+}
+
+/* Phones: too many links to fit across, so the row scrolls sideways */
+@media only screen and (max-width: 900px) {
+  .navbar .center {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 12px;
+  }
+  .navbar .center::-webkit-scrollbar { display: none; }
+  .navbar a { flex-shrink: 0; }
 }

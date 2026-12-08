@@ -1,76 +1,65 @@
-import Footer from '../components/Footer';
-import transition from '../transitionGallery'
+import { Link } from 'react-router-dom';
+import transition from '../transitionGallery';
+import Ribbons from '../components/Ribbons';
 import '../styles/About.css';
+// Same top bar as the Graphic Design and Coding pages
+import '../styles/Design.css';
 import resume from '../assets/Alexander Duan Resume.pdf';
 import headshot from '../assets/headshot.jpg';
 
+const CONTACT = [
+  { label: 'Email', text: 'ajduan29@colby.edu', href: 'mailto:ajduan29@colby.edu' },
+  { label: 'Phone', text: '+1 (774) 503-5101', href: 'tel:+17745035101' },
+  { label: 'Résumé', text: 'View PDF ↗', href: resume, external: true },
+];
+
+// About: one screen, no scrolling. Left: the hero's ribbons flowing behind the photo and contact
+// details. Right: a lead line and a short bio
 function About() {
-
   return (
-    <>
     <div className='About'>
+      <header className='design-bar'>
+        <h1>About</h1>
+      </header>
 
-         <div className='about-content'>
-            <div className='about-text'>
-                <div className='about-header'>
-                  <h1>ABOUT ME</h1>
-                  <img src={headshot} alt='Headshot of Alex Duan' className='headshot' />
-                </div>
-               <div className='info'>
-                  <span className='headshot-spacer' aria-hidden='true' />
-                  <p>
-                    I’m Alex Duan, a Math and Computer Science student at Colby College and a front-end engineer who designs. I care as much about how a product looks and feels as about how it’s built, and I like owning both halves: the interface people touch and the systems behind it.
-                  </p>
-                  <p>
-                    That started with co-founding the <strong>East Coast Dragons</strong>, a hockey tournament business. Our sign-ups ran through a Google Form that couldn’t collect payment, so I built a registration platform from scratch: a React front end, a Google Sheets backend with automated confirmation emails, and PayPal payments built into the same flow. I also designed the brand and marketing that grew the community to 200+ athletes. Doing both taught me what users actually need: software that saves them time, inside an interface they trust.
-                  </p>
-                  <p>
-                    Since then I’ve built the website for <strong>Colby Club Hockey</strong>, with serverless forms, rosters and schedules generated from JSON data, and interactive 3D elements, and designed game-day graphics and a visual identity for <strong>Colby Men’s Soccer</strong> and freelance clients.
-                  </p>
-                  <p>
-                    Design makes me a better engineer. I start from the person using what I build, I sweat the details of layout and interaction, and I can take a feature from first sketch to shipped code. I’m looking for front-end and software engineering roles where I can build fast, accessible, well-crafted interfaces and own features end to end.
-                  </p>
-                  <p>
-                    Outside of work, you’ll find me on the ice playing hockey, doing improv, or carving blocks for printmaking. Hockey keeps me competitive, improv keeps me quick on my feet, and printmaking reminds me that good design comes from patience and process.
-                  </p>
-                </div>   
-            </div>
-          <div className='contact-content'>
-            <h1>CONTACT INFO</h1> 
-            <div className='info contact-grid'>
-              
-              {/* EMAIL ITEM */}
-              <div className='contact-item'>
-                <span className='contact-label'>EMAIL</span>
-                <a href="mailto:ajduan29@colby.edu" className='contact-link'>
-                  ajduan29@colby.edu
-                </a>
+      <div className='about-grid'>
+        <aside className='about-side'>
+          <Ribbons className='about-ribbons' spread={0.62} />
+          <img src={headshot} alt='Headshot of Alex Duan' className='about-photo' />
+          <dl className='about-contact'>
+            {CONTACT.map((c) => (
+              <div key={c.label}>
+                <dt>{c.label}</dt>
+                <dd>
+                  <a href={c.href} {...(c.external && { target: '_blank', rel: 'noopener noreferrer' })}>{c.text}</a>
+                </dd>
               </div>
+            ))}
+          </dl>
+        </aside>
 
-              {/* PHONE ITEM */}
-              <div className='contact-item'>
-                <span className='contact-label'>PHONE</span>
-                <a href="tel:+17745035101" className='contact-link'>
-                  +1 (774) 503-5101
-                </a>
-              </div>
-
-              {/* RESUME ITEM */}
-              <div className='contact-item'>
-                <span className='contact-label'>RESUME</span>
-                <a href={resume} target="_blank" rel="noopener noreferrer" className='contact-link'>
-                  View résumé (PDF) →
-                </a>
-              </div>
-
-            </div> {/* <-- Added: Closes .contact-grid */}
-          </div> {/* <-- Added: Closes .contact-content */}
-        </div> {/* <-- Added: Closes .about-content */}
-      
+        <div className='about-main'>
+          <p className='about-lead'>
+            I’m Alex Duan, a Math and Computer Science student at Colby College and a front-end
+            engineer who <em>designs</em>.
+          </p>
+          <p>
+            I like owning both halves of a product: the interface people touch and the systems behind it.
+          </p>
+          <p>
+            Most recently I built the 3D city for <Link to='/coding/morrow'>MORROW</Link>, an accessibility tool that won a prize
+            at WHACK 2026, and designed and built <Link to='/coding/studio-colby'>The Studio at Colby</Link>’s brand and booking platform.
+            Before that I co-founded the <Link to='/coding/dragons'>East Coast Dragons</Link> and built its registration platform
+            and brand, built the <Link to='/coding/club-hockey'>Colby Club Hockey</Link> website, and designed for{' '}
+            <Link to='/design/colby'>Colby Men’s Soccer</Link> and freelance clients.
+          </p>
+          <p>
+            Looking for front-end and software engineering roles. Off the clock: hockey, improv and printmaking.
+          </p>
+        </div>
+      </div>
     </div>
-    <Footer />
-    </>
-  )
+  );
 }
 
-export default transition(About)
+export default transition(About);

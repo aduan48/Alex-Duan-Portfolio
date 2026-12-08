@@ -1,0 +1,112 @@
+/* Home hero (components/Hero.jsx). Ribbon canvas fills the hero; the black panel and
+   text come in when Hero.jsx adds .is-split at the end of the intro. */
+.hero {
+  --split: 45%; /* keep in sync with SPLIT_X in Hero.jsx */
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #050814;
+  color: #ffffff;
+  z-index: 1;
+}
+
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Black panel: slides in from the left edge */
+.hero-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--split);
+  box-sizing: border-box;
+  /* left edge lines up with "PORTFOLIO"; bottom clears the bottom navbar */
+  padding: 50px 40px calc(65px + 40px) 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  background: #000000;
+  text-align: left;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.hero.is-split .hero-panel { clip-path: inset(0 0 0 0); }
+
+.hero-panel h1 {
+  margin: 0;
+  font-size: clamp(3.25rem, 7vw, 7rem);
+  line-height: 0.88;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Headshot: bottom of the panel, level with the tagline's last line */
+.hero-photo {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 15%; /* keep the face in frame */
+}
+
+/* Light text over the ribbons, bottom of the right side */
+.hero-tagline {
+  position: absolute;
+  left: calc(var(--split) + 3rem);
+  bottom: calc(65px + 40px); /* clears the bottom navbar */
+  margin: 0;
+  font-size: clamp(1.5rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+/* Text fades up after the panel has mostly arrived */
+.hero-panel > *,
+.hero-tagline {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease 0.9s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s;
+}
+
+.hero.is-split .hero-panel > *,
+.hero.is-split .hero-tagline {
+  opacity: 1;
+  transform: none;
+}
+
+/* Phones: fan stays centered at the top, the panel rises from the bottom */
+@media (max-width: 900px) {
+  .hero-panel {
+    top: auto;
+    width: 100%;
+    height: 55%;
+    padding: 2rem 1.5rem calc(65px + 1.5rem);
+    clip-path: inset(100% 0 0 0);
+  }
+  .hero-photo { width: 112px; height: 112px; }
+  .hero-tagline {
+    left: 1.5rem;
+    right: 1.5rem;
+    bottom: calc(55% + 1.5rem);
+    font-size: 1.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel,
+  .hero-panel > *,
+  .hero-tagline { transition: none; }
+}

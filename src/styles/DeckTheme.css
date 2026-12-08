@@ -1,0 +1,194 @@
+/* Website case-study decks (SlideDeck: Morrow, Studio at Colby; and the Club Hockey and Dragons
+   pages) in the site's theme: black, hairline edges, small letter-spaced labels, light type and
+   the light-blue accent. Only the look changes here; layouts stay in ClubHockey.css / Dragons.css.
+   Every rule starts with `html` so it outranks those files whatever order the CSS loads in. */
+
+html :is(.club-hockey-body, .dragons-body) {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* Slides: near-black panels with a hairline edge, stacked in depth */
+html :is(.club-hockey-body, .dragons-body) .Slides {
+  background: #07080d;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.7);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Type */
+html :is(.club-hockey-body, .dragons-body) .Slides h1 {
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+html :is(.club-hockey-body, .dragons-body) .Slides h2,
+html :is(.club-hockey-body, .dragons-body) .Slides h3 {
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+html :is(.club-hockey-body, .dragons-body) .Slides p,
+html :is(.club-hockey-body, .dragons-body) .Slides li {
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+html :is(.club-hockey-body, .dragons-body) .Slides strong,
+html :is(.club-hockey-body, .dragons-body) .Slides b {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Media sits on the panel with a soft corner */
+html :is(.club-hockey-body, .dragons-body) .Slides video,
+html :is(.club-hockey-body, .dragons-body) .Slides img {
+  border-radius: 4px;
+}
+
+/* Top bar: small letter-spaced labels, same as the site's navbar and page labels */
+html :is(.club-hockey-body, .dragons-body) nav.nav-container .nav-item a,
+html :is(.club-hockey-body, .dragons-body) nav.nav-container .nav-item a p {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+/* Progress: thin hairlines, the current slide in light blue */
+html :is(.club-hockey-body, .dragons-body) .story-tracker {
+  height: 2px;
+}
+
+html :is(.club-hockey-body, .dragons-body) .story-tracker .tracker-bar {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-radius: 0;
+}
+
+html :is(.club-hockey-body, .dragons-body) .story-tracker .tracker-bar.completed {
+  background-color: rgba(255, 255, 255, 0.55);
+}
+
+html :is(.club-hockey-body, .dragons-body) .story-tracker .tracker-bar.active {
+  background-color: #66d1fe;
+  box-shadow: none;
+}
+
+/* Corner labels */
+html :is(.club-hockey-body, .dragons-body) .page-footer p {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* The ring (SlideDeck.jsx): slides are big flat panels on a 3D ring, centered between the top bar
+   and the footer labels; the inline transforms place and turn them */
+html .slide-ring-stage {
+  padding: 0;
+  perspective: 2400px;
+  touch-action: none; /* swipes turn the ring instead of scrolling */
+}
+
+html .slide-ring-stage .slider-track {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+html .slide-ring-stage .slide-ring {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+html .slide-ring-stage .Slides {
+  position: absolute;
+  left: calc(var(--sw) / -2);
+  top: calc(var(--sh) / -2);
+  width: var(--sw);
+  height: var(--sh);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Previous / next buttons, on the dark edges either side of the current slide */
+html .slide-ring-stage .slide-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 1000;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+html .slide-ring-stage .slide-arrow:hover {
+  border-color: #66d1fe;
+  color: #66d1fe;
+}
+
+html .slide-ring-stage .slide-arrow-prev { left: 24px; }
+html .slide-ring-stage .slide-arrow-prev:hover { transform: translateX(-3px); }
+html .slide-ring-stage .slide-arrow-next { right: 24px; }
+html .slide-ring-stage .slide-arrow-next:hover { transform: translateX(3px); }
+
+@media (max-width: 900px) {
+  html .slide-ring-stage .slide-arrow {
+    top: auto;
+    bottom: 56px;
+    margin-top: 0;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Blue light: a backlight behind the ring that spills out around the current slide's edges,
+   and a glow on the "floor" under it, in the site's blue, so the ring reads as lit 3D */
+html .slide-ring-stage::before,
+html .slide-ring-stage::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+html .slide-ring-stage::before {
+  top: 50%;
+  width: 96vw;
+  height: 92vh;
+  background: radial-gradient(closest-side, rgba(1, 51, 255, 0.5), rgba(102, 209, 254, 0.12) 65%, transparent);
+  filter: blur(40px);
+}
+
+html .slide-ring-stage::after {
+  top: 92%;
+  width: 80vw;
+  height: 22vh;
+  background: radial-gradient(closest-side, rgba(1, 51, 255, 0.45), rgba(102, 209, 254, 0.1) 60%, transparent);
+  filter: blur(30px);
+}
+
+/* the ring paints in front of the lights */
+html .slide-ring-stage .slider-track { z-index: 1; }
