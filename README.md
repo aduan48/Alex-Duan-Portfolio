@@ -90,6 +90,7 @@ To remove a piece, delete the file (and its name from `order`, if the project ha
 | Coding / Graphic Design cylinder drift speed | `AUTO_SPEED` in `src/components/Cylinder.jsx` |
 | Hero and About ribbons (colors, fan width) | `COLORS` and the `spread` prop in `src/components/Ribbons.jsx` |
 | Custom cursor trail | `TRAIL` in `src/components/Cursor.jsx` |
+| What the cursor ring grows over (links, buttons, project pieces) | `INTERACTIVE` in `src/components/Cursor.jsx` |
 | Slide deck look (black theme, labels, blue light) | `src/styles/DeckTheme.css` |
 
 ## Archive

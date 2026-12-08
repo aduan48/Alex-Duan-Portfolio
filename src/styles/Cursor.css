@@ -9,6 +9,12 @@ html.has-custom-cursor * {
   cursor: none !important;
 }
 
+/* A native link/image drag stops mouse events, freezing the custom cursor */
+html.has-custom-cursor a,
+html.has-custom-cursor img {
+  -webkit-user-drag: none;
+}
+
 html.has-custom-cursor .cursor-dot,
 html.has-custom-cursor .cursor-ring {
   display: block;
@@ -18,7 +24,7 @@ html.has-custom-cursor .cursor-ring {
   z-index: 10000; /* above everything, including the page curtain */
   border-radius: 50%;
   pointer-events: none;
-  will-change: transform;
+  will-change: transform, translate;
   transition: opacity 0.3s ease;
 }
 

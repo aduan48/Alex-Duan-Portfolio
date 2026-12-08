@@ -32,7 +32,6 @@ export default function Cursor() {
       dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
       root.classList.remove('cursor-hidden');
     };
-    const onOver = (e) => ring.classList.toggle('is-hover', !!e.target.closest?.(INTERACTIVE));
     const onDown = () => ring.classList.add('is-down');
     const onUp = () => ring.classList.remove('is-down');
     // Leaving the window, or moving into an embedded page (the live demos), hides it
@@ -42,20 +41,24 @@ export default function Cursor() {
       raf = requestAnimationFrame(frame);
       trail.x += (mouse.x - trail.x) * TRAIL;
       trail.y += (mouse.y - trail.y) * TRAIL;
-      ring.style.transform = `translate3d(${trail.x}px, ${trail.y}px, 0)`;
+      ring.style.translate = `${trail.x}px ${trail.y}px`; // not transform: the press `scale` would also shrink a transform offset and jump the ring left
+      // Checked every frame, not on mouseover, so the ring updates when a click swaps the page under a still mouse
+      ring.classList.toggle('is-hover', !!document.elementFromPoint(mouse.x, mouse.y)?.closest(INTERACTIVE));
     };
     frame();
 
     window.addEventListener('mousemove', onMove);
-    document.addEventListener('mouseover', onOver);
+    window.addEventListener('blur', onUp);
     window.addEventListener('mousedown', onDown);
     window.addEventListener('mouseup', onUp);
+    window.addEventListener('dragend', onUp);
     document.addEventListener('mouseout', onLeave);
     return () => {
       cancelAnimationFrame(raf);
       root.classList.remove('has-custom-cursor', 'cursor-hidden');
       window.removeEventListener('mousemove', onMove);
-      document.removeEventListener('mouseover', onOver);
+      window.removeEventListener('blur', onUp);
+      window.removeEventListener('dragend', onUp);
       window.removeEventListener('mousedown', onDown);
       window.removeEventListener('mouseup', onUp);
       document.removeEventListener('mouseout', onLeave);
