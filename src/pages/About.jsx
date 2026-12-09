@@ -10,7 +10,7 @@ import headshot from '../assets/headshot.jpg';
 const CONTACT = [
   { label: 'Email', text: 'ajduan29@colby.edu', href: 'mailto:ajduan29@colby.edu' },
   { label: 'Phone', text: '+1 (774) 503-5101', href: 'tel:+17745035101' },
-  { label: 'Résumé', text: 'View PDF ↗', href: resume, external: true },
+  { label: 'Résumé', text: 'View PDF \u2197\uFE0E', href: resume, external: true },
 ];
 
 // About: one screen, no scrolling. Left: the hero's ribbons flowing behind the photo and contact

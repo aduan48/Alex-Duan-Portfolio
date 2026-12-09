@@ -183,7 +183,7 @@ export default function Cylinder({ sections, rows = 2, aspect = 1.25, video = fa
             {/* The project's outside links (site, GitHub, Instagram, brand PDF), from projects.js */}
             <div className='cyl-caption-links'>
               {active.links.map((link) => (
-                <a key={link.label} href={link.href} target='_blank' rel='noopener noreferrer'>{link.label} ↗</a>
+                <a key={link.label} href={link.href} target='_blank' rel='noopener noreferrer'>{link.label} {'\u2197\uFE0E'}</a>
               ))}
             </div>
             {/* A real link to the project (clicking any of its pieces on the ring does the same) */}

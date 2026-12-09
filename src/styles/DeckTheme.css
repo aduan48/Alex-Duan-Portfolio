@@ -130,6 +130,8 @@ html .slide-ring-stage .slide-arrow {
   width: 52px;
   height: 52px;
   margin-top: -26px;
+  display: grid;
+  place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50%;
   background: rgba(0, 0, 0, 0.55);
