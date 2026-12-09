@@ -104,7 +104,7 @@ export default function Cylinder({ sections, rows = 2, aspect = 1.25, video = fa
       angle += vel;
     };
     const onUp = () => { d.down = false; };
-    const onWheel = (e) => { intro = false; vel += (e.deltaY + e.deltaX) * 0.004; };
+    const onWheel = (e) => { intro = false; vel -= (e.deltaY + e.deltaX) * 0.004; }; // scrolling down turns it clockwise
 
     window.addEventListener('pointermove', onMove);
     window.addEventListener('pointerup', onUp);
