@@ -66,7 +66,7 @@ export const PROJECTS = [
     type: 'design',
     view: "/design/ephemeral",
     links: [{ label: "INSTAGRAM", href: "https://www.instagram.com/ephemeral.nova/" }],
-    description: "A personal design series exploring memory and digital impermanence through moody portraiture, distortion and a late-night palette of deep blacks, neons and ambers.",
+    description: "My experimental series: photos I took of things I found beautiful, like light painting, falling snow and rocks, distorted to feel as fleeting as the moment I took them.",
   },
   {
     title: "CLUB HOCKEY GAMEDAY",

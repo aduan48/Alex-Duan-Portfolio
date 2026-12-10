@@ -8,9 +8,9 @@ const thumbs = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, 
 const phoneSlides = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 const paragraphs = [
-  "Ephemeral is a series of moody, late-night portrait edits about memory and how quickly things fade. I wanted each piece to feel like a moment you only half remember, a little blurred and distorted, but still emotional.",
-  "Every piece is built around a face. Putting a person's gaze at the center gives you something to connect with right away, and then the distortion, glow and texture around them pull you into the rest of the image.",
-  "The color does a lot of the work. Deep blacks sit against neon pinks, electric blues and warm amber, which gives the whole series a nighttime, slightly restless energy. Seen together, the posts feel like frames from the same strange night.",
+  "Ephemeral is my most experimental work. It starts with photos I took of things I found beautiful: accidental light painting, falling snow, rocks, faces, small moments that caught my eye. I take those images and distort them until they feel as fleeting as the moment itself, and as close as I can get to the feeling I had when I took them.",
+  "There's no fixed formula. Some pieces are built around a portrait, others around a blur of light or a texture I happened to catch, and I push each one with warping, glow and layering until it feels more like a memory than a photo. The point is to be bold and try things I wouldn't do in client work.",
+  "The color does a lot of the work. Deep blacks sit against neon pinks, electric blues and warm amber, which gives the whole series a nighttime, slightly restless energy. Seen together, the posts feel like pieces of the same half-remembered night.",
 ];
 
 function Ephemeral() {
