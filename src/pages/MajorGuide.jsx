@@ -80,7 +80,7 @@ const slides = [
         <p>
           Then the planner takes over: the classes you’ve already taken are filled in and no longer needed, and you
           drag and drop the rest of the courses you still need into the terms for the rest of your time at Colby.
-          The plan can be shared as a link.
+          When it’s done, share the plan as a link or save it as a PDF to bring to your advisor.
         </p>
         <div className='slide-footer'>
           <p><strong>SCROLL FOR THE DEMO</strong></p>
