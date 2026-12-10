@@ -24,9 +24,14 @@ export default function Cursor() {
 
     const mouse = { x: -100, y: -100 };
     const trail = { x: -100, y: -100 };
+    const vel = { x: 0, y: 0 };
+    let lastMove = 0;
     let raf;
 
     const onMove = (e) => {
+      vel.x = e.clientX - mouse.x;
+      vel.y = e.clientY - mouse.y;
+      lastMove = performance.now();
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       dot.style.transform = `translate3d(${mouse.x}px, ${mouse.y}px, 0)`;
@@ -35,7 +40,8 @@ export default function Cursor() {
     const onDown = () => ring.classList.add('is-down');
     const onUp = () => ring.classList.remove('is-down');
     // Leaving the window, or moving into an embedded page (the live demos), hides it
-    const onLeave = (e) => { if (!e.relatedTarget) root.classList.add('cursor-hidden'); };
+    // (entering an iframe fires mouseout with the iframe as relatedTarget; mousemove brings it back on the way out)
+    const onLeave = (e) => { if (!e.relatedTarget || e.relatedTarget.tagName === 'IFRAME') root.classList.add('cursor-hidden'); };
 
     const frame = () => {
       raf = requestAnimationFrame(frame);
@@ -44,6 +50,15 @@ export default function Cursor() {
       ring.style.translate = `${trail.x}px ${trail.y}px`; // not transform: the press `scale` would also shrink a transform offset and jump the ring left
       // Checked every frame, not on mouseover, so the ring updates when a click swaps the page under a still mouse
       ring.classList.toggle('is-hover', !!document.elementFromPoint(mouse.x, mouse.y)?.closest(INTERACTIVE));
+      // Chrome sends no event when the mouse goes into an embedded site (the live demos), so: if moves
+      // stopped and the last one was heading into an iframe, hide; the next move out here shows it again
+      if (performance.now() - lastMove > 80) {
+        const nx = mouse.x + vel.x, ny = mouse.y + vel.y;
+        for (const f of document.querySelectorAll('iframe')) {
+          const r = f.getBoundingClientRect();
+          if (nx > r.left - 8 && nx < r.right + 8 && ny > r.top - 8 && ny < r.bottom + 8) root.classList.add('cursor-hidden');
+        }
+      }
     };
     frame();
 
