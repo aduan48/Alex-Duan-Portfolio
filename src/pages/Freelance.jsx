@@ -14,9 +14,9 @@ const order = [
 ];
 
 const paragraphs = [
-  "A collection of freelance sports design work spanning gameday graphics for Needham High School, alongside athlete commitment announcements. Each piece is built to stop the scroll—turning schedules, matchups, and milestone moments into graphics that feel as big as the occasion they celebrate.",
-  "The commitment series centers on the athlete. Bold portraiture, strong typographic hierarchy, and clear placement of school and program branding give each announcement a personal, editorial feel while keeping the set visually consistent from one athlete to the next.",
-  "The gameday work adapts to each client's visual identity. From blackout games to rivalry matchups and season schedules, every graphic pairs dynamic composition with the team's own colors and marks—building anticipation before puck drop or first whistle and keeping fans engaged throughout the season.",
+  "This is my freelance sports design work: gameday graphics for Needham High School, plus commitment announcements for athletes heading on to play in college. The common thread is making a big moment look like a big moment.",
+  "The commitment graphics are about the athlete. I build each one around a strong portrait, with the athlete's name and new school clearly up front, so it feels personal and worth sharing, while the whole set still looks consistent from one athlete to the next.",
+  "The gameday work follows each team's own colors and logos. Whether it's a blackout game, a rivalry matchup or the season schedule, I try to give every post some movement and energy so fans get excited before the game and stay engaged all season.",
 ];
 
 function Freelance() {

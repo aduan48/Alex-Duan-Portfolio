@@ -8,9 +8,9 @@ const thumbs = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, 
 const phoneSlides = import.meta.glob('../ephemeral_portfolio/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 const paragraphs = [
-  "A visual exploration of distortion, memory, and digital impermanence. Moving past structural minimalism, this collection functions as an intentional dive into sensory-driven graphic design—focusing on how visual mediums can capture a visceral human emotion rather than relying on static, flat layouts.",
-  "The creative direction relies heavily on the power of the gaze. By centering each composition around striking, intimate portraiture, an immediate psychological connection is forged with the viewer. This look acts as an anchor point, pulling the audience directly into the design's distinct, atmospheric universe.",
-  "To establish this moody, cinematic tension, the work leverages vivid, high-contrast color theory. Deep, velvety blacks are juxtaposed against glowing neon magentas, electric blues, and burning amber gradients. These complementary color pairings produce a rich, late-night aesthetic filled with an underlying kinetic energy.",
+  "Ephemeral is a series of moody, late-night portrait edits about memory and how quickly things fade. I wanted each piece to feel like a moment you only half remember, a little blurred and distorted, but still emotional.",
+  "Every piece is built around a face. Putting a person's gaze at the center gives you something to connect with right away, and then the distortion, glow and texture around them pull you into the rest of the image.",
+  "The color does a lot of the work. Deep blacks sit against neon pinks, electric blues and warm amber, which gives the whole series a nighttime, slightly restless energy. Seen together, the posts feel like frames from the same strange night.",
 ];
 
 function Ephemeral() {

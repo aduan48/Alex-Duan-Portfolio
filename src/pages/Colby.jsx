@@ -8,9 +8,9 @@ const thumbs = import.meta.glob('../colby_portfolio/*.webp', { eager: true, impo
 const phoneSlides = import.meta.glob('../colby_portfolio/*.webp', { eager: true, import: 'default', query: { w: 1080 } });
 
 const paragraphs = [
-  "A dynamic visual exploration of collegiate athletic identity, momentum, and brand cohesion. Moving beyond standard sports promotion, this collection functions as an intentional dive into narrative-driven graphic design—focusing on how visual mediums can capture the high-stakes kinetic energy of Colby Men's Soccer rather than relying on static game-day layouts.",
-  "The creative direction relies heavily on a structured yet versatile visual hierarchy. By utilizing variations in spatial layout—ranging from sharp diagonal slashes and vertical typographic pillars to stacked \"Double Header\" split-frames—the work avoids repetitive templating. Instead, each unique composition introduces a new rhythm that adapts seamlessly to the specific narrative of the match, while retaining a unified core identity.",
-  "To establish a powerful, authoritative brand presence, the work leverages a meticulous, monochromatic color theory deeply rooted in the institution's heritage. Pervasive layers of Colby Blue are masterfully juxtaposed against crisp whites, subtle drop shadows, and atmospheric smoke textures. This consistent palette, paired with recurring brand elements like the Mule mascot silhouette, the stylized \"C\" crest, and distinct opponent iconography, anchors the audience directly into a fierce, cinematic athletic universe.",
+  "These are the graphics I make for Colby Men's Soccer's Instagram. Every game gets its own post, from regular matchdays to double headers, and the goal is simple: make people want to show up and cheer, and make the team look as good online as they play on the field.",
+  "I didn't want every post to look like the last one with a new date swapped in. So each graphic gets its own layout, whether that's a sharp diagonal cut through a player photo, the opponent's name stacked vertically down the side, or a split frame when there are two games in one day. The feel changes from game to game, but it always reads as Colby.",
+  "What holds the series together is the color and the details. Everything is built around Colby Blue with white type, some smoke texture and shadow for depth, and the same recurring pieces: the Mule, the \"C\" crest and the other team's logo. Scroll through the feed and it looks like one season, told one game at a time.",
 ];
 
 function Colby() {
