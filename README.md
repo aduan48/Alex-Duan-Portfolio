@@ -20,7 +20,7 @@ npm run lint     # check the code
 | About | `/about` | `src/pages/About.jsx` |
 | Coding (cylinder of landing-page videos) | `/coding` | `src/pages/Coding.jsx` |
 | Graphic Design (cylinder of every piece) | `/design` | `src/pages/Design.jsx` |
-| Morrow, The Studio at Colby, East Coast Dragons, Club Hockey website | `/coding/<name>` | `src/pages/Morrow.jsx`, `StudioColby.jsx`, `Dragons.jsx`, `ClubHockey.jsx` |
+| Morrow, Colby Major Guide, The Studio at Colby, East Coast Dragons, Club Hockey website | `/coding/<name>` | `src/pages/Morrow.jsx`, `MajorGuide.jsx`, `StudioColby.jsx`, `Dragons.jsx`, `ClubHockey.jsx` |
 | Ephemeral, Colby Soccer, Club Hockey gameday, Freelance | `/design/<name>` | `src/pages/Ephemeral.jsx`, `Colby.jsx`, `ClubHockeyDesign.jsx`, `Freelance.jsx` |
 
 Routes live in `src/App.jsx`. Old `/projects/<name>` links redirect to the new addresses

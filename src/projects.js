@@ -14,6 +14,16 @@ export const PROJECTS = [
     description: "Winner of the MLH Build Your Hackathon A-Team with SpaceXSI prize at WHACK 2026. MORROW rebuilds any US city in 3D from open map data, finds accessibility barriers like stairs with no ramp and missing sidewalks, previews a fix in place, measures what it changes with a routing engine, and drafts a town-hall proposal with Gemini from facts the server checks first. I built the 3D showcase, turning OpenStreetMap and Overture Maps data into a fast, walkable city in React Three Fiber, and designed the logo and branding, working with Cursor and Grok Bot throughout the build.",
   },
   {
+    title: "COLBY MAJOR GUIDE",
+    type: 'web',
+    view: "/coding/major-guide",
+    links: [
+      { label: "SITE", href: "https://colbymajorguide.com/" },
+      { label: "GITHUB", href: "https://github.com/25simsa1/colby-major-guide" },
+    ],
+    description: "Colby College doesn't keep its majors and requirements in one place, so Simon and I built one interactive map of every path through Colby: all 101 majors, minors and concentrations, linked wherever they share a required course, each with a four-year route of what to take every year. I added Your Plan, where you upload your unofficial transcript and see how far along you are in your major, then a planner that fills in the classes you've already taken and lets you drag and drop the rest into the terms you have left. I also added a Resources page with the Registrar's official forms after a student told us they didn't know how to add or drop a major. Vanilla JavaScript, SVG and WebGL with no backend: transcripts are read with pdf.js entirely in the browser, and every pull request runs unit and Playwright tests before deploying to GitHub Pages.",
+  },
+  {
     title: "THE STUDIO AT COLBY",
     type: 'brand-web',
     view: "/coding/studio-colby",

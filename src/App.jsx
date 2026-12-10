@@ -11,6 +11,7 @@ import Freelance from './pages/Freelance'
 import ClubHockeyDesign from './pages/ClubHockeyDesign';
 import Morrow from './pages/Morrow';
 import StudioColby from './pages/StudioColby';
+import MajorGuide from './pages/MajorGuide';
 import About from './pages/About';
 import Design from './pages/Design';
 import Coding from './pages/Coding';
@@ -49,6 +50,7 @@ function AnimatedRoutes() {
         <Route path="/design/club-hockey" element={<ClubHockeyDesign />} />
         <Route path="/coding/morrow" element={<Morrow />} />
         <Route path="/coding/studio-colby" element={<StudioColby />} />
+        <Route path="/coding/major-guide" element={<MajorGuide />} />
       </Routes>
     </AnimatePresence>
   );
