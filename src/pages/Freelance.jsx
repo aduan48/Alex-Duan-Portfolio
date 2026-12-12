@@ -10,7 +10,7 @@ const phoneSlides = import.meta.glob('../freelance_work/*.webp', { eager: true, 
 // Display order (file names without .webp)
 // (the Colby Club Hockey gameday graphics moved to their own project, pages/ClubHockeyDesign.jsx)
 const order = [
-  'Asilin', 'Ben', 'Colin', 'Luke', 'Nathan', 'Owen', 'Needham_Lax', 'womens_schedule', 'blackout',
+  'Asilin', 'Ben', 'Colin', 'Luke', 'Nathan', 'Owen', 'Needham_Lax', 'womens_schedule', 'blackout', 'homeNeedham',
 ];
 
 const paragraphs = [
